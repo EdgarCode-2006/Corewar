@@ -8,6 +8,9 @@
 #ifndef STRUCT
     #define STRUCT
     #include <stdio.h>
+    #include <stdint.h>
+    #include <stdbool.h>
+    #include "op.h"
 typedef struct label_s {
     char *label;
     int index;
@@ -35,4 +38,22 @@ typedef struct bin_s {
     int byte_count;
     FILE *cor_file;
 } bin_t;
+
+typedef struct flag_s {
+    int a_flag;
+    int n_flag;
+    int dump_flag;
+} flag_t;
+
+typedef struct champion_s {
+    char *name;
+    uint32_t pc;
+    uint32_t reg[REG_NUMBER];
+} champion_t;
+
+typedef struct vm_s {
+    unsigned int cycle;
+    champion_t *champions;
+    bool carry;
+} vm_t;
 #endif
