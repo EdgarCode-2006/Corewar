@@ -9,6 +9,5 @@
     #define COREWAR_H_
 
 int corewar(const int argc, const char *argv[]);
-int load_file(const int argc, const char *argv[]);
 
 #endif /* !COREWAR_H_ */

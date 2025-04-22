@@ -5,9 +5,96 @@
 ** flag_parsing.c
 */
 
-#include "op.h"
+#include "../include/protos.h"
+#include "my.h"
+#include <unistd.h>
 
-int flag_parsing(char const *argv[])
+static int is_num(char const *str)
 {
-    return 0;
+    for (int i = 0; str[i]; i++) {
+        if (str[i] < '0' || str[i] > '9')
+            return 0;
+    }
+    return 1;
+}
+
+static int check_dump(vm_t *vm, char const *argv[], int *i)
+{
+    if (!my_strcmp(argv[*i], "-dump")) {
+        vm->flags.dump_flag = my_getnbr(argv[*i + 1]);
+        *i += 1;
+        return SUCCESS;
+    }
+    return write(STDERR, "Unknown flag.\n", 14), FAILURE;
+}
+
+static int check_arg(char const *argv[], int *i, vm_t *vm)
+{
+    if (!argv || !i || !argv[*i] || !argv[*i + 1] ||
+        !argv[*i][0])
+        return FAILURE;
+    if (!is_num(argv[*i + 1]))
+        return write(STDERR, "Flag input must be a number.\n", 29), FAILURE;
+    switch (argv[*i][1]) {
+        case 'n':
+            vm->flags.n_flag = my_getnbr(argv[*i + 1]);
+            break;
+        case 'a':
+            vm->flags.a_flag = my_getnbr(argv[*i + 1]);
+            break;
+        case 'd':
+            return check_dump(vm, argv, i);
+        default:
+            return write(STDERR, "Unknown flag.\n", 14), FAILURE;
+    }
+    *i += 1;
+    return SUCCESS;
+}
+
+static bool check_extension(const char *filename)
+{
+    int len = my_strlen(filename);
+    int extension_len = my_strlen(COR_EXTENSION);
+    FILE *file = fopen(filename, "rb");
+
+    if (len == FAILURE || extension_len == FAILURE || !file)
+        return false;
+    fclose(file);
+    if (my_strcmp(&filename[len - extension_len], COR_EXTENSION) == SUCCESS)
+        return true;
+    return false;
+}
+
+static int load_file(char const *arg)
+{
+    if (!arg)
+        return write(STDERR, "Missing champions.\n", 19), FAILURE;
+    if (check_extension(arg) == false) {
+        write(STDERR, arg, my_strlen(arg));
+        write(STDERR, ": not a .cor file\n", 18);
+    }
+    return SUCCESS;
+}
+
+static int manage_args(char const *argv[], int *i, vm_t *vm)
+{
+    if (argv[*i][0] != '-') {
+        if (load_file(argv[*i]) == FAILURE)
+            return ERROR;
+        return SUCCESS;
+    }
+    if (check_arg(argv, i, vm) == FAILURE)
+        return ERROR;
+    return SUCCESS;
+}
+
+int flag_parsing(int const argc, char const *argv[], vm_t *vm)
+{
+    if (!argv || argc < 2)
+        return write(STDERR, "INIT: Too few warrior\n", 22), FAILURE;
+    for (int i = 1; i < argc; i++) {
+        if (manage_args(argv, &i, vm) == FAILURE)
+            return ERROR;
+    }
+    return SUCCESS;
 }

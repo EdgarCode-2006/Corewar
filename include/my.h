@@ -24,5 +24,6 @@ int my_strcmp(char const *str_1, char const *str_2);
 char *add_str(char *input_2, char *input);
 char *my_strncpy(char *dest, char const *src, int n);
 int my_str_isnum(char const *str);
+void *my_memset(void *ptr, int value, size_t count);
 void *my_realloc(void *ptr, size_t new_size, size_t old_size);
 #endif

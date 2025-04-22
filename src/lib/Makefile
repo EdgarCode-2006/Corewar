@@ -19,6 +19,7 @@ SRC		=	my_str_to_word_array_n.c \
 			my_strncpy.c \
 			my_put_nbr.c \
 			str_is_num.c \
+			my_memset.c
 
 OBJ = $(SRC:.c=.o)
 
