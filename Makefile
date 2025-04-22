@@ -6,6 +6,8 @@
 ##
 
 SRC 	= 	src/main.c \
+			src/corewar.c	\
+			src/load_file.c
 
 SRC_TEST =
 

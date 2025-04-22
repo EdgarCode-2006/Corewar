@@ -54,6 +54,7 @@ typedef struct champion_s {
 typedef struct vm_s {
     unsigned int cycle;
     champion_t *champions;
+    flag_t flags;
     bool carry;
 } vm_t;
 #endif

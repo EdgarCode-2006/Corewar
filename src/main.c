@@ -5,9 +5,9 @@
 ** main.c
 */
 
-#include "macros.h"
+#include "corewar.h"
 
 int main(const int argc, const char *argv[])
 {
-    return SUCCESS;
+    return corewar(argc, argv);
 }
