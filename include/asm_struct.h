@@ -47,6 +47,9 @@ typedef struct flag_s {
 
 typedef struct champion_s {
     char *name;
+    FILE *file;
+    char *comment;
+    size_t prog_size;
     uint32_t pc;
     uint32_t reg[REG_NUMBER];
 } champion_t;

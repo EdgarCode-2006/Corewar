@@ -7,7 +7,11 @@
 
 SRC 	= 	src/main.c \
 			src/corewar.c	\
-			src/flag_parsing.c \
+			src/Parser/add_champions.c \
+			src/Parser/swap32.c \
+			src/Parser/get_comment.c \
+			src/Parser/get_prog_size.c \
+			src/Parser/flag_parsing.c \
 
 SRC_TEST =
 

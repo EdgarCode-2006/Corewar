@@ -51,7 +51,7 @@ static int check_arg(char const *argv[], int *i, vm_t *vm)
     return SUCCESS;
 }
 
-static bool check_extension(const char *filename)
+static bool check_extension(const char *filename, vm_t *vm)
 {
     int len = my_strlen(filename);
     int extension_len = my_strlen(COR_EXTENSION);
@@ -59,17 +59,20 @@ static bool check_extension(const char *filename)
 
     if (len == FAILURE || extension_len == FAILURE || !file)
         return false;
-    fclose(file);
+    if (add_champions(vm, file) == FAILURE) {
+        fclose(file);
+        return false;
+    }
     if (my_strcmp(&filename[len - extension_len], COR_EXTENSION) == SUCCESS)
         return true;
     return false;
 }
 
-static int load_file(char const *arg)
+static int load_file(char const *arg, vm_t *vm)
 {
     if (!arg)
         return write(STDERR, "Missing champions.\n", 19), FAILURE;
-    if (check_extension(arg) == false) {
+    if (check_extension(arg, vm) == false) {
         write(STDERR, arg, my_strlen(arg));
         write(STDERR, ": not a .cor file\n", 18);
     }
@@ -79,7 +82,7 @@ static int load_file(char const *arg)
 static int manage_args(char const *argv[], int *i, vm_t *vm)
 {
     if (argv[*i][0] != '-') {
-        if (load_file(argv[*i]) == FAILURE)
+        if (load_file(argv[*i], vm) == FAILURE)
             return ERROR;
         return SUCCESS;
     }
