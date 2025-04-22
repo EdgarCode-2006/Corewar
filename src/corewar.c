@@ -8,6 +8,7 @@
 #include "corewar.h"
 #include "macros.h"
 #include "asm_struct.h"
+#include "protos.h"
 
 static void init_vm(vm_t *vm)
 {
@@ -24,7 +25,7 @@ int corewar(const int argc, const char *argv[])
     vm_t vm = {0};
 
     init_vm(&vm);
-    if (load_file(argc, argv) == FAILURE)
-        return ERROR;
+    if (flag_parsing(argc, argv, &vm) == FAILURE)
+        return FAILURE;
     return SUCCESS;
 }
