@@ -50,16 +50,23 @@ typedef struct champion_s {
     FILE *file;
     char *comment;
     size_t prog_size;
+    uint32_t wait_cycles;
     uint32_t pc;
+    const uint32_t address;
     uint32_t reg[REG_NUMBER];
 } champion_t;
 
 typedef struct vm_s {
-    unsigned int cycle;
+    uint32_t cycle;
+    uint32_t cycle_to_die;
     champion_t *champions;
     uint8_t ram[MEM_SIZE];
     size_t champions_number;
     flag_t flags;
     bool carry;
 } vm_t;
+
+typedef void (*instruction_func)(vm_t *, champion_t *);
+
+
 #endif
