@@ -8,6 +8,8 @@
 #include "corewar.h"
 #include "macros.h"
 #include "asm_struct.h"
+#include "my.h"
+#include "op.h"
 
 static void init_vm(vm_t *vm)
 {
@@ -17,6 +19,8 @@ static void init_vm(vm_t *vm)
     vm->flags.a_flag = FAILURE;
     vm->flags.dump_flag = FAILURE;
     vm->flags.n_flag = FAILURE;
+    my_memset(vm->ram, 0, MEM_SIZE);
+    vm->champions_number = 0;
 }
 
 int corewar(const int argc, const char *argv[])
