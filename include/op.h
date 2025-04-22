@@ -55,6 +55,7 @@ typedef struct header_s {
     int prog_size;
     char comment[COMMENT_LENGTH + 1];
 } header_t;
-
-    #define CYCLE_TO
+    #define CYCLE_TO_DIE 1536
+    #define CYCLE_DELTA 5
+    #define NBR_LIVE 40
 #endif

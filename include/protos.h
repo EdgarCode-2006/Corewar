@@ -8,5 +8,6 @@
 #ifndef PROTOS_T
     #define PROTOS_T
     #include "asm_struct.h"
+    #include "op.h"
 #endif
 
