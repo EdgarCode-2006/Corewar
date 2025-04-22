@@ -5,14 +5,15 @@
 ** memset.c
 */
 
+#include <stdint.h>
 #include <stdio.h>
 
 void *my_memset(void *ptr, int value, size_t count)
 {
-    unsigned char *p = ptr;
+    uint8_t *p = ptr;
 
     while (count) {
-        *p = (unsigned char)value;
+        *p = (uint8_t)value;
         p++;
         count--;
     }
