@@ -12,11 +12,12 @@ char *get_comment(FILE *file)
 {
     char comment[COMMENT_LENGTH + 1] = {0};
 
+    if (fseek(file, PROG_NAME_LENGTH + 12, SEEK_SET) != 0) {
+        return NULL;
+    }
     if (fread(comment, 1, COMMENT_LENGTH, file) != COMMENT_LENGTH) {
-        perror("Failed to read name");
         return NULL;
     }
     comment[COMMENT_LENGTH] = '\0';
-    fseek(file, COMMENT_LENGTH, SEEK_SET);
     return my_strdup(comment);
 }
