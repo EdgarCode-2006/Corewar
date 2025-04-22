@@ -1,0 +1,38 @@
+/*
+** EPITECH PROJECT, 2022
+** edgar
+** File description:
+** asm_struct.h
+*/
+
+#ifndef STRUCT
+    #define STRUCT
+    #include <stdio.h>
+typedef struct label_s {
+    char *label;
+    int index;
+} label_t;
+
+typedef struct parsing_s {
+    char *name;
+    char *comment;
+    int line_count;
+    int label_index;
+    int labels_count;
+    int call_index;
+    int call_count;
+    label_t **labels;
+    label_t **label_calls;
+    char *fname;
+} parsing_t;
+
+typedef struct bin_s {
+    int byte_index;
+    int ref_b_index;
+    label_t **labels;
+    int label_index;
+    int labels_count;
+    int byte_count;
+    FILE *cor_file;
+} bin_t;
+#endif

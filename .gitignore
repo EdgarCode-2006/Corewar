@@ -1,0 +1,7 @@
+*.o
+*.gcno
+*.gcda
+*.json
+B-CPE-200_Amazed_binaries
+.cache/
+compile_commands.json

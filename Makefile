@@ -1,0 +1,54 @@
+##
+## EPITECH PROJECT, 2024
+## edgar
+## File description:
+## Makefile
+##
+
+SRC 	= 	src/main.c \
+
+SRC_TEST =	
+
+OBJ		=	$(SRC:.c=.o)
+
+OBJ_TEST = $(SRC_TEST:.c=.o)
+
+NAME 	= 	corewar
+
+TEST_NAME = unit_tests
+
+CFLAGS  =   -Iinclude -g3
+
+TEST_FLAGS = -lcriterion --coverage
+
+TEST_FILE = tests/test_amazed.c
+
+LIB = -Lsrc/lib -lmy
+
+all: $(NAME)
+
+
+$(NAME): $(OBJ)
+	$(MAKE) -C src/lib
+	gcc -o $(NAME) $(OBJ) $(LIB)
+
+clean:
+	rm -f $(OBJ) $(OBJ_TEST)
+
+fclean: clean
+	rm -f $(NAME)
+	$(MAKE) -C src/lib fclean
+
+tests_run:
+	$(MAKE) -C src/lib
+	gcc -o $(TEST_NAME) $(TEST_FILE) $(SRC_TEST) $(LIB) $(CFLAGS) $(TEST_FLAGS)
+	./$(TEST_NAME)
+
+clean_tests:
+	rm -f *.gcno
+	rm -f *.gcda
+	rm -f $(TEST_NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re clean_tests tests_run
