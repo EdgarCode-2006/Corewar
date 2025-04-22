@@ -8,6 +8,7 @@
 #ifndef LIB
     #define LIB
     #include <stdio.h>
+
 int my_putstr(char const *str);
 int my_strlen(char const *str);
 char *my_strstr(char *str, char const *to_find);

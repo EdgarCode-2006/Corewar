@@ -7,7 +7,7 @@
 
 SRC 	= 	src/main.c \
 
-SRC_TEST =	
+SRC_TEST =
 
 OBJ		=	$(SRC:.c=.o)
 
