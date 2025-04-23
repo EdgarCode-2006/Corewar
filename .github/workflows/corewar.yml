@@ -48,8 +48,8 @@ jobs:
                         type=$(echo "$line" | cut -d: -f3 | cut -c 2-)
                         code=$(echo "$line" | cut -d: -f4)
                         echo "::error $type coding style error: $file#L$line_number::$code"
-                        done < coding-style-reports.log
-                        exit 1
+                    done < coding-style-reports.log
+                    exit 1
                 else
                     echo "error::coding-style-reports.log not found::"
                     exit 1
