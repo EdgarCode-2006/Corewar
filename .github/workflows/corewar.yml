@@ -1,0 +1,111 @@
+name: Corewar Workflow
+
+on:
+    push:
+    pull_request:
+
+env:
+    MIRROR_URL: "git@github.com:mohamed-tajdirt/test-corewar.git"
+    EXECUTABLES: "corewar"
+
+jobs:
+    check_condition:
+        name: "Checking branch and check mirror"
+        runs-on: ubuntu-latest
+        outputs:
+            skip: ${{ steps.check.outputs.skip }}
+        steps:
+        - id: check
+          run: |
+            if [[ "${{ github.ref_name }}" == ga-ignore-* ]] || [[ "${{ github.repository }}" == "mohamed-tajdirt/test-corewar" ]]; then
+                echo "skip=true" >> $GITHUB_OUTPUT
+            else
+                echo "skip=false" >> $GITHUB_OUTPUT
+            fi
+    
+    check_coding_style:
+        needs: check_condition
+        if: needs.check_condition.outputs.skip == 'false'
+        runs-on: ubuntu-latest
+        container:
+            image: ghcr.io/epitech/coding-style-checker:latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+            - name: Run coding style checker
+              run: check.sh $(pwd) $(pwd)
+            - name: Reporting Errors
+              run: |
+                if [ -f coding-style-reports.log ]; then
+                    nb_error = $(cat coding-style-reports.log | wc -l)
+                    if (($nb_error == 0)); then
+                        echo "No error coding styles."
+                        exit 0
+                    fi
+                    while read -r line; do
+                        file=$(echo "$line" | cut -d: -f1 | cut -c 3-)
+                        line_number=$(echo "$line" | cut -d: -f2)
+                        type=$(echo "$line" | cut -d: -f3 | cut -c 2-)
+                        code=$(echo "$line" | cut -d: -f4)
+                        echo "error::$type coding style error: $file#L$line_number::$code"
+                        done < coding-style-reports.log
+                        exit 1
+                else
+                    echo "error::coding-style-reports.log not found::"
+                    exit 1
+                fi
+    check_program_compilation:
+        needs: check_coding_style
+        if: success()
+        runs-on: ubuntu-latest
+        container:
+            image: epitechcontent/epitest-docker
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+            - name: Compile project
+              run: make
+              timeout-minutes: 2
+            - name: Clean project
+              run: make clean
+            - name: Check executables
+              run: |
+                nb_exec=$(echo "${{ env.EXECUTABLES }}" | tr ',' '\n' | wc -l)
+                for ((i = 1; i <= nb_exec; i++)); do
+                    exe=$(echo "${{ env.EXECUTABLES }}" | cut -d',' -f$i)
+                    if [ ! -f "$exe" ]; then
+                        echo "::error::Executable $exe not found"
+                        exit 1
+                    fi
+                done
+    run_tests:
+        needs: check_program_compilation
+        if: success()
+        runs-on: ubuntu-latest
+        container:
+            image: epitechcontent/epitest-docker
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+            - name: Run tests
+              run: make tests_run
+              timeout-minutes: 2
+    push_to_mirror:
+        needs: run_tests
+        if: success()
+        runs-on: ubuntu-latest
+        container:
+            image: epitechcontent/epitest-docker
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+            - name: Push to mirror
+              uses: pixta-dev/repository-mirroring-action@v1
+              with:
+                target_repo_url: ${{ env.MIRROR_URL }}
+                ssh_private_key: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
+
+
+
+
+
