@@ -1,0 +1,19 @@
+/*
+** EPITECH PROJECT, 2025
+** aff.c
+** File description:
+** aff.c
+*/
+
+#include "asm_struct.h"
+
+/*
+    takes 1 parameter, which must be a register. It displays on the standard
+    output the character whose ASCII code is the content of the register (in
+    base 10). A 256 modulo is applied to this ASCII code. aff r3 displays ’*’
+    if r3 contains 42.
+*/
+void instr_aff(vm_t *vm, champion_t *champ)
+{
+    return;
+}

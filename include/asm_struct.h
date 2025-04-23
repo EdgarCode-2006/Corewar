@@ -68,5 +68,4 @@ typedef struct vm_s {
 
 typedef void (*instruction_func)(vm_t *, champion_t *);
 
-
 #endif
