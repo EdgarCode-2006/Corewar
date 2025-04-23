@@ -14,7 +14,13 @@ SRC 	= 	src/main.c \
 			src/Parser/flag_parsing.c \
 			src/fill_ram.c \
 
-SRC_TEST =
+SRC_TEST =	src/corewar.c	\
+			src/Parser/add_champions.c \
+			src/Parser/swap32.c \
+			src/Parser/get_comment.c \
+			src/Parser/get_prog_size.c \
+			src/Parser/flag_parsing.c \
+			src/fill_ram.c \
 
 OBJ		=	$(SRC:.c=.o)
 
@@ -28,7 +34,7 @@ CFLAGS  =   -Iinclude -g3
 
 TEST_FLAGS = -lcriterion --coverage
 
-TEST_FILE = tests/test_amazed.c
+TEST_FILE = tests/test_corewar.c
 
 LIB = -Lsrc/lib -lmy
 
