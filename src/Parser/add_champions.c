@@ -27,7 +27,7 @@ static char *get_name(FILE *file)
     return my_strdup(name);
 }
 
-static int init_champ(vm_t *vm, FILE *file, champion_t *new_champ)
+static int init_credentials(vm_t *vm, FILE *file, champion_t *new_champ)
 {
     vm->champions[vm->champions_number - 1].name = get_name(file);
     if (!vm->champions[vm->champions_number - 1].name)
@@ -48,7 +48,7 @@ static int compare_pc(vm_t *vm, size_t pc, int j)
     for (int i = 0; i < vm->champions_number; i++) {
         if (vm->champions[i].pc == 0 || i == j)
             continue;
-        if (pc == vm->champions[j].pc) {
+        if (pc == vm->champions[i].pc) {
             write(2, "Same pc address set twice.\n", 27);
             return FAILURE;
         }
@@ -91,7 +91,7 @@ static void init_flag_champ(vm_t *vm)
         vm->flags.n_flag = 0;
     }
     vm->champions[vm->champions_number - 1].index = new_index;
-    vm->champions[vm->champions_number - 1].pc = vm->flags.a_flag;
+    vm->champions[vm->champions_number - 1].pc = (vm->flags.a_flag % MEM_SIZE);
     vm->flags.a_flag = 0;
 }
 
@@ -112,7 +112,7 @@ static int add_a_champ(vm_t *vm, FILE *file)
     init_flag_champ(vm);
     if (check_addr(vm) == FAILURE)
         return FAILURE;
-    return init_champ(vm, file, vm->champions);
+    return init_credentials(vm, file, vm->champions);
 }
 
 int add_champions(vm_t *vm, FILE *file)
