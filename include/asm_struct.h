@@ -67,6 +67,6 @@ typedef struct vm_s {
     bool carry;
 } vm_t;
 
-typedef void (*instruction_func)(vm_t *, champion_t *);
+typedef void (*instruction_func_t)(vm_t *, champion_t *);
 
 #endif

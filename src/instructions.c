@@ -12,7 +12,7 @@
 #include <stdint.h>
 #include "instructions.h"
 
-static const instruction_func instruction_table[INSTRUCTIONS_NUMBER] = {
+static const instruction_func_t instruction_table[INSTRUCTIONS_NUMBER] = {
     NULL,
     instr_live,
     instr_ld,
@@ -65,9 +65,7 @@ int instructions(vm_t *vm)
             loop(vm, &vm->champions[i]);
         vm->cycle++;
         if (vm->cycle == vm->cycle_to_die)
-            //check champ
             continue;
     }
-    //who win
     return SUCCESS;
 }
