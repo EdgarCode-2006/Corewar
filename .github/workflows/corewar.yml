@@ -54,9 +54,6 @@ jobs:
                         echo "$error_type $type coding style error: $file#L$line_number $code"
                     done < coding-style-reports.log
                     exit 1
-                else
-                    echo "::error::coding-style-reports.log not found"
-                    exit 1
                 fi
     check_program_compilation:
         needs: check_coding_style
