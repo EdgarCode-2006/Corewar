@@ -15,4 +15,5 @@ int add_champions(vm_t *vm, FILE *file);
 uint32_t swap_uint32(uint32_t val);
 size_t get_prog_size(FILE *file, char *name);
 char *get_comment(FILE *file);
+int fill_ram(vm_t *vm);
 #endif

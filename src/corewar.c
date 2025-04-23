@@ -31,5 +31,7 @@ int corewar(const int argc, const char *argv[])
     init_vm(&vm);
     if (flag_parsing(argc, argv, &vm) == ERROR)
         return ERROR;
+    if (fill_ram(&vm) == FAILURE)
+        return ERROR;
     return SUCCESS;
 }

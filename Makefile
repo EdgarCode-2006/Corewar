@@ -12,6 +12,7 @@ SRC 	= 	src/main.c \
 			src/Parser/get_comment.c \
 			src/Parser/get_prog_size.c \
 			src/Parser/flag_parsing.c \
+			src/fill_ram.c \
 
 SRC_TEST =
 
