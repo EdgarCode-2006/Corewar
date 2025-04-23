@@ -37,7 +37,7 @@ jobs:
             - name: Reporting Errors
               run: |
                 if [ -f coding-style-reports.log ]; then
-                    nb_error = $(cat coding-style-reports.log | wc -l)
+                    nb_error=$(cat coding-style-reports.log | wc -l)
                     if (($nb_error == 0)); then
                         echo "No error coding styles."
                         exit 0
