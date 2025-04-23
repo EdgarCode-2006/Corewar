@@ -1,0 +1,19 @@
+/*
+** EPITECH PROJECT, 2025
+** and.c
+** File description:
+** and.c
+*/
+
+#include "asm_struct.h"
+
+/*
+    takes 3 parameters. It performs a binary AND between the first two
+    parameters and stores the result into the third one (which must be a
+    register).
+    This operation modifies the carry. and r2, %0, r3 puts r2 & 0 into r3.
+*/
+void instr_and(vm_t *vm, champion_t *champ)
+{
+    return;
+}
