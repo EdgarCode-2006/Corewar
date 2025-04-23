@@ -65,12 +65,14 @@ jobs:
             - name: Check executables
               run: |
                 nb_exec=$(echo "${{ env.EXECUTABLES }}" | tr ',' '\n' | wc -l)
-                for ((i = 1; i <= nb_exec; i++)); do
-                    exe=$(echo "${{ env.EXECUTABLES }}" | cut -d',' -f$i)
+                i=1
+                while [ "$i" -le "$nb_exec" ]; do
+                    exe=$(echo "corewar" | cut -d',' -f$i)
                     if [ ! -f "$exe" ]; then
-                        echo "::error file=$exec::Executable not found"
+                        echo "::error file=$exe::Executable not found"
                         exit 1
                     fi
+                    i=$((i + 1))
                 done
     run_tests:
         needs: check_program_compilation
