@@ -5,7 +5,7 @@ on:
     pull_request:
 
 env:
-    MIRROR_URL: "git@github.com:mohamed-tajdirt/test-corewar.git"
+    MIRROR_URL: "git@github.com:EpitechPGEPromo2029/B-CPE-200-BDX-2-1-corewar-mohamed.tajdirt.git"
     EXECUTABLES: "corewar"
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
         steps:
         - id: check
           run: |
-            if [[ "${{ github.ref_name }}" == ga-ignore-* ]] || [[ "${{ github.repository }}" == "mohamed-tajdirt/test-corewar" ]]; then
+            if [[ "${{ github.ref_name }}" == ga-ignore-* ]] || [[ "${{ github.repository }}" == "EpitechPGEPromo2029/B-CPE-200-BDX-2-1-corewar-mohamed.tajdirt" ]]; then
                 echo "skip=true" >> $GITHUB_OUTPUT
             else
                 echo "skip=false" >> $GITHUB_OUTPUT
