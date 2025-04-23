@@ -47,11 +47,15 @@ jobs:
                         line_number=$(echo "$line" | cut -d: -f2)
                         type=$(echo "$line" | cut -d: -f3 | cut -c 2-)
                         code=$(echo "$line" | cut -d: -f4)
-                        echo "::error $type coding style error: $file#L$line_number::$code"
+                        error_type="::error:"
+                        if [[ $type == "INFO" ]]; then
+                            error_type="::warning::"
+                        fi
+                        echo "$error_type $type coding style error: $file#L$line_number $code"
                     done < coding-style-reports.log
                     exit 1
                 else
-                    echo "error::coding-style-reports.log not found::"
+                    echo "::error::coding-style-reports.log not found"
                     exit 1
                 fi
     check_program_compilation:
@@ -74,7 +78,7 @@ jobs:
                 for ((i = 1; i <= nb_exec; i++)); do
                     exe=$(echo "${{ env.EXECUTABLES }}" | cut -d',' -f$i)
                     if [ ! -f "$exe" ]; then
-                        echo "::error::Executable $exe not found"
+                        echo "::error file=$exec::Executable not found"
                         exit 1
                     fi
                 done
