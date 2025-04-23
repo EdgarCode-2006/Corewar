@@ -50,6 +50,7 @@ typedef struct champion_s {
     FILE *file;
     char *comment;
     size_t prog_size;
+    size_t index;
     uint32_t wait_cycles;
     uint32_t pc;
     const uint32_t address;
