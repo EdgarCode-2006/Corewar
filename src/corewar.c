@@ -17,9 +17,9 @@ static void init_vm(vm_t *vm)
     vm->carry = false;
     vm->cycle = 0;
     vm->champions = NULL;
-    vm->flags.a_flag = FAILURE;
-    vm->flags.dump_flag = FAILURE;
-    vm->flags.n_flag = FAILURE;
+    vm->flags.a_flag = 0;
+    vm->flags.dump_flag = 0;
+    vm->flags.n_flag = 0;
     my_memset(vm->ram, 0, MEM_SIZE);
     vm->champions_number = 0;
 }
@@ -29,7 +29,7 @@ int corewar(const int argc, const char *argv[])
     vm_t vm = {0};
 
     init_vm(&vm);
-    if (flag_parsing(argc, argv, &vm) == FAILURE)
-        return FAILURE;
+    if (flag_parsing(argc, argv, &vm) == ERROR)
+        return ERROR;
     return SUCCESS;
 }

@@ -8,6 +8,7 @@
 #include "protos.h"
 #include <stdlib.h>
 #include "my.h"
+#include <unistd.h>
 
 static char *get_name(FILE *file)
 {
@@ -39,8 +40,59 @@ static int init_champ(vm_t *vm, FILE *file, champion_t *new_champ)
     if (vm->champions[vm->champions_number - 1].prog_size == FAILURE)
         return FAILURE;
     vm->champions[vm->champions_number - 1].file = file;
-    vm->champions[vm->champions_number - 1].pc = 0;
     return SUCCESS;
+}
+
+static int compare_pc(vm_t *vm, size_t pc, int j)
+{
+    for (int i = 0; i < vm->champions_number; i++) {
+        if (vm->champions[i].pc == 0 || i == j)
+            continue;
+        if (pc == vm->champions[j].pc) {
+            write(2, "Same pc address set twice.\n", 27);
+            return FAILURE;
+        }
+    }
+    return SUCCESS;
+}
+
+static int compare_index(int index, int j, vm_t *vm)
+{
+    for (int i = 0; i < vm->champions_number; i++) {
+        if (i == j)
+            continue;
+        if (index == vm->champions[i].index) {
+            write(2, "Same index set twice.\n", 22);
+            return FAILURE;
+        }
+    }
+    return SUCCESS;
+}
+
+static int check_addr(vm_t *vm)
+{
+    for (int i = 0; i < vm->champions_number; i++) {
+        if (compare_index(vm->champions[i].index, i, vm) == FAILURE)
+            return FAILURE;
+        if (vm->champions[i].pc == 0)
+            continue;
+        if (compare_pc(vm, vm->champions[i].pc, i) == FAILURE)
+            return FAILURE;
+    }
+    return SUCCESS;
+}
+
+static void init_flag_champ(vm_t *vm)
+{
+    int new_index = vm->champions_number;
+
+    if (vm->flags.n_flag) {
+        new_index = vm->flags.n_flag;
+        vm->flags.n_flag = 0;
+    }
+    vm->champions[vm->champions_number - 1].index = new_index;
+    vm->champions[vm->champions_number - 1].pc = vm->flags.a_flag;
+    vm->flags.a_flag = 0;
 }
 
 static int add_a_champ(vm_t *vm, FILE *file)
@@ -57,6 +109,9 @@ static int add_a_champ(vm_t *vm, FILE *file)
         return FAILURE;
     vm->champions = new_champions;
     vm->champions_number = new_size;
+    init_flag_champ(vm);
+    if (check_addr(vm) == FAILURE)
+        return FAILURE;
     return init_champ(vm, file, vm->champions);
 }
 

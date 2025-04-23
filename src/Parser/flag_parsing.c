@@ -12,6 +12,8 @@
 static int is_num(char const *str)
 {
     for (int i = 0; str[i]; i++) {
+        if (str[i] == '-')
+            continue;
         if (str[i] < '0' || str[i] > '9')
             return 0;
     }
@@ -22,6 +24,8 @@ static int check_dump(vm_t *vm, char const *argv[], int *i)
 {
     if (!my_strcmp(argv[*i], "-dump")) {
         vm->flags.dump_flag = my_getnbr(argv[*i + 1]);
+        if (vm->flags.dump_flag < 0)
+            return FAILURE;
         *i += 1;
         return SUCCESS;
     }
@@ -65,6 +69,8 @@ static bool check_extension(const char *filename, vm_t *vm)
     }
     if (my_strcmp(&filename[len - extension_len], COR_EXTENSION) == SUCCESS)
         return true;
+    write(STDERR, filename, my_strlen(filename));
+    write(STDERR, ": not a .cor file\n", 18);
     return false;
 }
 
@@ -72,10 +78,8 @@ static int load_file(char const *arg, vm_t *vm)
 {
     if (!arg)
         return write(STDERR, "Missing champions.\n", 19), FAILURE;
-    if (check_extension(arg, vm) == false) {
-        write(STDERR, arg, my_strlen(arg));
-        write(STDERR, ": not a .cor file\n", 18);
-    }
+    if (check_extension(arg, vm) == false)
+        return FAILURE;
     return SUCCESS;
 }
 
@@ -83,11 +87,15 @@ static int manage_args(char const *argv[], int *i, vm_t *vm)
 {
     if (argv[*i][0] != '-') {
         if (load_file(argv[*i], vm) == FAILURE)
-            return ERROR;
+            return FAILURE;
         return SUCCESS;
     }
     if (check_arg(argv, i, vm) == FAILURE)
-        return ERROR;
+        return FAILURE;
+    if (vm->flags.a_flag < 0 || vm->flags.n_flag < 0) {
+        write(STDERR, "Input flag value cannot be negative.\n", 37);
+        return FAILURE;
+    }
     return SUCCESS;
 }
 
@@ -98,6 +106,14 @@ int flag_parsing(int const argc, char const *argv[], vm_t *vm)
     for (int i = 1; i < argc; i++) {
         if (manage_args(argv, &i, vm) == FAILURE)
             return ERROR;
+    }
+    if (vm->flags.a_flag || vm->flags.n_flag) {
+        write(STDERR, "Missing .cor file after flag.\n", 30);
+        return ERROR;
+    }
+    if (vm->champions_number < 2) {
+        write(STDERR, "Not enough champions for CoreWar.\n", 34);
+        return ERROR;
     }
     return SUCCESS;
 }
