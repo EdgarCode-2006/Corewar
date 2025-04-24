@@ -85,13 +85,16 @@ static int check_addr(vm_t *vm)
 static void init_flag_champ(vm_t *vm)
 {
     int new_index = vm->champions_number;
+    size_t addr = 0;
 
     if (vm->flags.n_flag) {
         new_index = vm->flags.n_flag;
         vm->flags.n_flag = 0;
     }
     vm->champions[vm->champions_number - 1].index = new_index;
-    vm->champions[vm->champions_number - 1].pc = (vm->flags.a_flag % MEM_SIZE);
+    addr = (vm->flags.a_flag % MEM_SIZE);
+    vm->champions[vm->champions_number - 1].pc = addr;
+    vm->champions[vm->champions_number - 1].address = addr;
     vm->flags.a_flag = 0;
 }
 

@@ -6,6 +6,7 @@
 */
 
 #include "corewar.h"
+#include <stdlib.h>
 #include "macros.h"
 #include "asm_struct.h"
 #include "protos.h"
@@ -24,14 +25,32 @@ static void init_vm(vm_t *vm)
     vm->champions_number = 0;
 }
 
+static int free_vm(int result, vm_t vm)
+{
+    if (!vm.champions)
+        return result;
+    for (int i = 0; i < vm.champions_number; i++) {
+        if (vm.champions[i].name)
+            free(vm.champions[i].name);
+        if (vm.champions[i].comment)
+            free(vm.champions[i].comment);
+        fclose(vm.champions[i].file);
+    }
+    free(vm.champions);
+    return result;
+}
+
 int corewar(const int argc, const char *argv[])
 {
     vm_t vm = {0};
 
     init_vm(&vm);
     if (flag_parsing(argc, argv, &vm) == ERROR)
-        return ERROR;
+        return free_vm(ERROR, vm);
     if (fill_ram(&vm) == FAILURE)
-        return ERROR;
-    return SUCCESS;
+        return free_vm(ERROR, vm);
+    for (size_t i = vm.champions[0].pc; i < vm.champions[0].prog_size; i++) {
+        printf("%x\n", vm.ram[i]);
+    }
+    return free_vm(SUCCESS, vm);
 }

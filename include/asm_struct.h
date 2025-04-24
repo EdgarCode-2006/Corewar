@@ -45,6 +45,11 @@ typedef struct flag_s {
     int dump_flag;
 } flag_t;
 
+typedef struct type_s {
+    uint8_t value;
+    int type;
+} type_t;
+
 typedef struct champion_s {
     char *name;
     FILE *file;
@@ -53,7 +58,7 @@ typedef struct champion_s {
     size_t index;
     uint32_t wait_cycles;
     uint32_t pc;
-    const uint32_t address;
+    uint32_t address;
     uint32_t reg[REG_NUMBER];
 } champion_t;
 
