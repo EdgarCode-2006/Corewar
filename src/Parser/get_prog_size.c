@@ -20,10 +20,8 @@ size_t get_prog_size(FILE *file, char *name)
     if (fread(&size, 4, 1, file) != 1)
         return FAILURE;
     size = swap_uint32(size);
-    if (size > MEM_SIZE) {
-        write(STDERR, name, my_strlen(name));
-        write(STDERR, ": Champion is too large.\n", 23);
-        return FAILURE;
-    }
+    if (size > MEM_SIZE)
+        return write(STDERR, name, my_strlen(name)),
+        write(STDERR, ": Champion is too large.\n", 23), FAILURE;
     return size;
 }

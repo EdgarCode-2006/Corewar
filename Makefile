@@ -48,7 +48,7 @@ $(NAME): $(OBJ)
 clean:
 	rm -f $(OBJ) $(OBJ_TEST)
 
-fclean: clean
+fclean: clean clean_tests
 	rm -f $(NAME)
 	$(MAKE) -C src/lib fclean
 

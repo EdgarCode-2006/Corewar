@@ -13,7 +13,7 @@
 #include "instructions.h"
 
 static const instruction_func_t instruction_table[INSTRUCTIONS_NUMBER] = {
-    NULL,
+    0x0000000000,
     instr_live,
     instr_ld,
     instr_st,
