@@ -36,6 +36,7 @@ jobs:
               run: check.sh $(pwd) $(pwd)
             - name: Reporting Errors
               run: bash check_coding_style.sh
+              working-directory: ${{ github.workspace }}
     check_program_compilation:
         needs: check_coding_style
         if: success()
