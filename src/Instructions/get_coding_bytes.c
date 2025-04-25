@@ -14,11 +14,12 @@
 void get_coding_bytes(type_t *types, vm_t *vm, champion_t *champ)
 {
     uint8_t type = 0;
-    uint8_t coding_bytes = vm->ram[champ->pc + 1].cell;
+    uint8_t coding_bytes = 0;
     size_t address = 0;
 
     if (!types || !vm || !champ)
         return;
+    coding_bytes = vm->ram[champ->pc + 1].cell;
     for (size_t i = 0; i < 3; i++) {
         address = champ->pc + 2 + i % MEM_SIZE;
         type = (coding_bytes >> (6 - 2 * i) & 0x03);
