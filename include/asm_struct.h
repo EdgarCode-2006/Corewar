@@ -64,6 +64,7 @@ typedef struct champion_s {
     uint32_t pc;
     uint32_t address;
     uint32_t reg[REG_NUMBER];
+    bool carry;
 } champion_t;
 
 typedef struct ram_s {
@@ -78,7 +79,6 @@ typedef struct vm_s {
     ram_t ram[MEM_SIZE];
     size_t champions_number;
     flag_t flags;
-    bool carry;
 } vm_t;
 
 typedef uint32_t (*instruction_func_t)(vm_t *, champion_t *);
