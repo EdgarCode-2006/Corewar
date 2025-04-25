@@ -46,7 +46,13 @@ static int init_credentials(vm_t *vm, FILE *file, champion_t *new_champ)
 static int compare_pc(vm_t *vm, size_t pc, int j)
 {
     for (int i = 0; i < vm->champions_number; i++) {
-        if (vm->champions[i].pc == 0 || i == j)
+        if (i == j)
+            continue;
+        if (vm->champions[j].index == vm->champions[i].index) {
+            write(2, "Invalid champion index.\n", 24);
+            return FAILURE;
+        }
+        if (!vm->champions[i].pc)
             continue;
         if (pc >= vm->champions[i].pc &&
             pc <= vm->champions[i].pc + vm->champions[i].prog_size) {
@@ -73,19 +79,19 @@ static void compare_index(int index, int j, vm_t *vm)
     for (int i = 0; i < vm->champions_number; i++) {
         if (i == j)
             continue;
-        if (index == vm->champions[i].index)
+        if (index == vm->champions[i].index) {
             vm->champions[j].index = find_new_index(vm);
+            break;
+        }
     }
 }
 
 static int check_addr(vm_t *vm)
 {
     for (int i = 0; i < vm->champions_number; i++) {
-        compare_index(vm->champions[i].index, i, vm);
-        if (vm->champions[i].pc == 0)
-            continue;
         if (compare_pc(vm, vm->champions[i].pc, i) == FAILURE)
             return FAILURE;
+        compare_index(vm->champions[i].index, i, vm);
     }
     return SUCCESS;
 }
@@ -95,7 +101,7 @@ static void init_flag_champ(vm_t *vm)
     int new_index = vm->champions_number - 1;
     size_t addr = 0;
 
-    if (vm->flags.n_flag) {
+    if (vm->flags.n_flag > 0) {
         new_index = vm->flags.n_flag;
         vm->flags.n_flag = 0;
     }
