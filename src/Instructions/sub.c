@@ -11,7 +11,7 @@
 /*
     similar to add, but performing a subtraction.
 */
-uint32_t instr_sub(vm_t *vm, champion_t *champ)
+uint32_t instruction_sub(vm_t *vm, champion_t *champ)
 {
     champ->reg[2] = champ->reg[0] - champ->reg[1];
     champ->pc += 5;

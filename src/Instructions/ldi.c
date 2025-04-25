@@ -15,7 +15,7 @@
     value. The sum is named S. REG_SIZE bytes are read from the address
     PC + S % IDX_MOD and copied into r1.
 */
-uint32_t instr_ldi(vm_t *vm, champion_t *champ)
+uint32_t instruction_ldi(vm_t *vm, champion_t *champ)
 {
     return SUCCESS;
 }

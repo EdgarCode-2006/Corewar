@@ -11,7 +11,7 @@
 /*
     similar to ldi without the % IDX_MOD. This operation modifies the carry
 */
-uint32_t instr_lldi(vm_t *vm, champion_t *champ)
+uint32_t instruction_lldi(vm_t *vm, champion_t *champ)
 {
     return SUCCESS;
 }

@@ -14,22 +14,22 @@
 
 static const instruction_func_t instruction_table[INSTRUCTIONS_NUMBER] = {
     0x0000000000,
-    instr_live,
-    instr_ld,
-    instr_st,
-    instr_add,
-    instr_sub,
-    instr_and,
-    instr_or,
-    instr_xor,
-    instr_zjmp,
-    instr_ldi,
-    instr_sti,
-    instr_fork,
-    instr_lld,
-    instr_lldi,
-    instr_lfork,
-    instr_aff
+    instruction_live,
+    instruction_ld,
+    instruction_st,
+    instruction_add,
+    instruction_sub,
+    instruction_and,
+    instruction_or,
+    instruction_xor,
+    instruction_zjmp,
+    instruction_ldi,
+    instruction_sti,
+    instruction_fork,
+    instruction_lld,
+    instruction_lldi,
+    instruction_lfork,
+    instruction_aff
 };
 
 static void opcodes(vm_t *vm, champion_t *champ)

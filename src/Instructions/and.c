@@ -14,7 +14,7 @@
     register).
     This operation modifies the carry. and r2, %0, r3 puts r2 & 0 into r3.
 */
-uint32_t instr_and(vm_t *vm, champion_t *champ)
+uint32_t instruction_and(vm_t *vm, champion_t *champ)
 {
     return SUCCESS;
 }

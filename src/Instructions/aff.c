@@ -14,7 +14,7 @@
     base 10). A 256 modulo is applied to this ASCII code. aff r3 displays ’*’
     if r3 contains 42.
 */
-uint32_t instr_aff(vm_t *vm, champion_t *champ)
+uint32_t instruction_aff(vm_t *vm, champion_t *champ)
 {
     return SUCCESS;
 }

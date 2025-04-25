@@ -11,7 +11,7 @@
 /*
     similar to and, but performing a binary XOR (exclusive OR).
 */
-uint32_t instr_xor(vm_t *vm, champion_t *champ)
+uint32_t instruction_xor(vm_t *vm, champion_t *champ)
 {
     return SUCCESS;
 }

@@ -16,7 +16,7 @@
     modifies the carry. ld 34, r3 loads the REG_SIZE bytes starting at the
     address PC + 34 % IDX_MOD into r3.
 */
-uint32_t instr_ld(vm_t *vm, champion_t *champ)
+uint32_t instruction_ld(vm_t *vm, champion_t *champ)
 {
     type_t types[3] = {0};
 

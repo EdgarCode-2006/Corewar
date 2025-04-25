@@ -11,7 +11,7 @@
 /*
     similar to fork without the % IDX_MOD.
 */
-uint32_t instr_lfork(vm_t *vm, champion_t *champ)
+uint32_t instruction_lfork(vm_t *vm, champion_t *champ)
 {
     return SUCCESS;
 }

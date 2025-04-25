@@ -13,7 +13,7 @@
     indexes or registers. sti r2, %4, %5 copies the content of r2 into the
     address PC + (4+5)% IDX_MOD
 */
-uint32_t instr_sti(vm_t *vm, champion_t *champ)
+uint32_t instruction_sti(vm_t *vm, champion_t *champ)
 {
     return SUCCESS;
 }

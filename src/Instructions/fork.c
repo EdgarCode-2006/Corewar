@@ -13,7 +13,7 @@
     inherits different states from the parent. This program is executed at the
     address PC + first parameter % IDX_MOD.
 */
-uint32_t instr_fork(vm_t *vm, champion_t *champ)
+uint32_t instruction_fork(vm_t *vm, champion_t *champ)
 {
     return SUCCESS;
 }
