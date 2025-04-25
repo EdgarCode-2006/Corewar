@@ -6,13 +6,14 @@
 */
 
 #include "asm_struct.h"
+#include "macros.h"
 
 /*
     takes 1 parameter, which must be an index. It creates a new program that
     inherits different states from the parent. This program is executed at the
     address PC + first parameter % IDX_MOD.
 */
-void instr_fork(vm_t *vm, champion_t *champ)
+uint32_t instr_fork(vm_t *vm, champion_t *champ)
 {
-    return;
+    return SUCCESS;
 }

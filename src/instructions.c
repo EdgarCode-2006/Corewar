@@ -40,7 +40,7 @@ static void opcodes(vm_t *vm, champion_t *champ)
         champ->pc = (champ->pc + 1) % MEM_SIZE;
         return;
     }
-    instruction_table[opcode](vm, champ);
+    champ->wait_cycles = instruction_table[opcode](vm, champ);
 }
 
 static void loop(vm_t *vm, champion_t *champ)

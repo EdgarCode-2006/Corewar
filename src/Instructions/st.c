@@ -6,6 +6,7 @@
 */
 
 #include "asm_struct.h"
+#include "macros.h"
 
 /*
     PC + 34 % IDX_MOD into r3.
@@ -14,7 +15,7 @@
     st r4, 34 stores the content of r4 at the address PC + 34 % IDX_MOD.
     st r3, r8 copies the content of r3 into r8.
 */
-void instr_st(vm_t *vm, champion_t *champ)
+uint32_t instr_st(vm_t *vm, champion_t *champ)
 {
-    return;
+    return SUCCESS;
 }

@@ -7,7 +7,7 @@
 
 #include "asm_struct.h"
 #include "instructions.h"
-#include "op.h"
+#include "macros.h"
 
 
 /*
@@ -16,7 +16,7 @@
     modifies the carry. ld 34, r3 loads the REG_SIZE bytes starting at the
     address PC + 34 % IDX_MOD into r3.
 */
-void instr_ld(vm_t *vm, champion_t *champ)
+uint32_t instr_ld(vm_t *vm, champion_t *champ)
 {
     type_t types[3] = {0};
 
@@ -24,5 +24,5 @@ void instr_ld(vm_t *vm, champion_t *champ)
     champ->reg[types[1].value] = vm->ram[champ->pc +
         (types[0].value % IDX_MOD)].cell;
     champ->pc = (champ->pc + 1 + types[0].size + types[1].size) % MEM_SIZE;
-    return;
+    return SUCCESS;
 }

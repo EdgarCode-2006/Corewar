@@ -6,11 +6,12 @@
 */
 
 #include "asm_struct.h"
+#include "macros.h"
 
 /*
     similar to add, but performing a subtraction.
 */
-void instr_sub(vm_t *vm, champion_t *champ)
+uint32_t instr_sub(vm_t *vm, champion_t *champ)
 {
-    return;
+    return SUCCESS;
 }

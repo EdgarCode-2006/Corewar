@@ -6,6 +6,7 @@
 */
 
 #include "asm_struct.h"
+#include "macros.h"
 
 /*
     takes 3 parameters. The first two must be indexes or registers, the third
@@ -14,7 +15,7 @@
     value. The sum is named S. REG_SIZE bytes are read from the address
     PC + S % IDX_MOD and copied into r1.
 */
-void instr_ldi(vm_t *vm, champion_t *champ)
+uint32_t instr_ldi(vm_t *vm, champion_t *champ)
 {
-    return;
+    return SUCCESS;
 }

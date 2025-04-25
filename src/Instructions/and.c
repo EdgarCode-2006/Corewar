@@ -6,6 +6,7 @@
 */
 
 #include "asm_struct.h"
+#include "macros.h"
 
 /*
     takes 3 parameters. It performs a binary AND between the first two
@@ -13,7 +14,7 @@
     register).
     This operation modifies the carry. and r2, %0, r3 puts r2 & 0 into r3.
 */
-void instr_and(vm_t *vm, champion_t *champ)
+uint32_t instr_and(vm_t *vm, champion_t *champ)
 {
-    return;
+    return SUCCESS;
 }

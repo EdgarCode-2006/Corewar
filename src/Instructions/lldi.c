@@ -6,11 +6,12 @@
 */
 
 #include "asm_struct.h"
+#include "macros.h"
 
 /*
     similar to ldi without the % IDX_MOD. This operation modifies the carry
 */
-void instr_lldi(vm_t *vm, champion_t *champ)
+uint32_t instr_lldi(vm_t *vm, champion_t *champ)
 {
-    return;
+    return SUCCESS;
 }

@@ -6,11 +6,12 @@
 */
 
 #include "asm_struct.h"
+#include "macros.h"
 
 /*
     similar to fork without the % IDX_MOD.
 */
-void instr_lfork(vm_t *vm, champion_t *champ)
+uint32_t instr_lfork(vm_t *vm, champion_t *champ)
 {
-    return;
+    return SUCCESS;
 }

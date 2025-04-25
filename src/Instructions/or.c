@@ -6,11 +6,12 @@
 */
 
 #include "asm_struct.h"
+#include "macros.h"
 
 /*
     similar to and, but performing a binary OR.
 */
-void instr_or(vm_t *vm, champion_t *champ)
+uint32_t instr_or(vm_t *vm, champion_t *champ)
 {
-    return;
+    return SUCCESS;
 }
