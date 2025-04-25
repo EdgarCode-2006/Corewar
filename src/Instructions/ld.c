@@ -7,7 +7,6 @@
 
 #include "asm_struct.h"
 #include "instructions.h"
-#include "macros.h"
 
 
 /*

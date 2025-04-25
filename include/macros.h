@@ -13,5 +13,6 @@
     #define STDERR 2
     #define STDOUT 1
     #define COR_EXTENSION ".cor"
+    #define CYCLES_ERROR 0
 
 #endif /* !MACROS_H_ */

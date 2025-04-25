@@ -21,11 +21,9 @@ uint32_t instruction_st(vm_t *vm, champion_t *champ)
 {
     type_t byte[3] = {0};
 
-    get_coding_bytes(byte, vm->ram[champ->pc + 1].cell);
-    if (byte[0].type != T_REG) {
-        write(2, "Invalid expresion for st.\n", 26);
-        return FAILURE;
-    }
+    get_coding_bytes(byte, vm, champ);
+    if (byte[0].type != T_REG)
+        return write(2, "Invalid expression for st.\n", 27), CYCLES_ERROR;
     if (byte[1].type == T_REG)
         champ->reg[byte[1].value] = champ->reg[byte[0].value];
     else
