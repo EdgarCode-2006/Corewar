@@ -48,8 +48,9 @@ static int compare_pc(vm_t *vm, size_t pc, int j)
     for (int i = 0; i < vm->champions_number; i++) {
         if (vm->champions[i].pc == 0 || i == j)
             continue;
-        if (pc == vm->champions[i].pc) {
-            write(2, "Same pc address set twice.\n", 27);
+        if (pc >= vm->champions[i].pc &&
+            pc <= vm->champions[i].pc + vm->champions[i].prog_size) {
+            write(2, "Invalid champions posision.\n", 28);
             return FAILURE;
         }
     }
@@ -113,8 +114,12 @@ static int add_a_champ(vm_t *vm, FILE *file)
     vm->champions = new_champions;
     vm->champions_number = new_size;
     init_flag_champ(vm);
-    if (check_addr(vm) == FAILURE)
+    if (check_addr(vm) == FAILURE) {
+        vm->champions[vm->champions_number - 1].comment = NULL;
+        vm->champions[vm->champions_number - 1].name = NULL;
+        vm->champions[vm->champions_number - 1].file = NULL;
         return FAILURE;
+    }
     return init_credentials(vm, file, vm->champions);
 }
 

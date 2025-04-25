@@ -26,5 +26,6 @@ void instr_lld(vm_t *vm, champion_t *champ);
 void instr_lldi(vm_t *vm, champion_t *champ);
 void instr_lfork(vm_t *vm, champion_t *champ);
 void instr_aff(vm_t *vm, champion_t *champ);
+void get_coding_bytes(type_t *types, uint8_t coding_bytes);
 
 #endif /* !INSTRUCTIONS_H_ */

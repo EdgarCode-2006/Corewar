@@ -34,7 +34,8 @@ static int free_vm(int result, vm_t vm)
             free(vm.champions[i].name);
         if (vm.champions[i].comment)
             free(vm.champions[i].comment);
-        fclose(vm.champions[i].file);
+        if (vm.champions[i].file)
+            fclose(vm.champions[i].file);
     }
     free(vm.champions);
     return result;

@@ -6,6 +6,7 @@
 */
 
 #include "asm_struct.h"
+#include "instructions.h"
 
 /*
     takes 3 registers as parameters. It adds the content of the first two and
@@ -15,5 +16,8 @@
 */
 void instr_add(vm_t *vm, champion_t *champ)
 {
+    uint8_t byte[3];
+
+    get_coding_bytes(byte, vm->ram[champ->pc]);
     return;
 }
