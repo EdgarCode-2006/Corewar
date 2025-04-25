@@ -33,10 +33,13 @@ jobs:
             - name: Checkout repository
               uses: actions/checkout@v4
             - name: Run coding style checker
+              working-directory: ${{ github.workspace }}
               run: check.sh $(pwd) $(pwd)
             - name: Reporting Errors
-              run: bash check_coding_style.sh
               working-directory: ${{ github.workspace }}
+              run: | 
+                ls
+                bash check_coding_style.sh
     check_program_compilation:
         needs: check_coding_style
         if: success()
