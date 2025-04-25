@@ -19,10 +19,7 @@ uint32_t instruction_sub(vm_t *vm, champion_t *champ)
     get_coding_bytes(type, vm->ram[champ->pc + 1].cell);
     champ->reg[type[2].value] = champ->reg[type[0].value] -
         champ->reg[type[1].value];
-    if (champ->reg[type[2].value] == 0)
-        champ->carry = 1;
-    else
-        champ->carry = 0;
+    champ->carry = (champ->reg[type[1].value] == 0) ? 1 : 0;
     champ->pc = (champ->pc + 1 + type[0].size + type[1].size + type[2].size)
         % MEM_SIZE;
     return SUCCESS;

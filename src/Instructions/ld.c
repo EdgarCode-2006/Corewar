@@ -23,10 +23,7 @@ uint32_t instruction_ld(vm_t *vm, champion_t *champ)
     get_coding_bytes(types, vm->ram[champ->pc + 1].cell);
     champ->reg[types[1].value] = vm->ram[champ->pc +
         (types[0].value % IDX_MOD)].cell;
-    if (champ->reg[types[1].value] == 0)
-        champ->carry = 1;
-    else
-        champ->carry = 0;
+    champ->carry = (champ->reg[types[1].value] == 0) ? 1 : 0;
     champ->pc = (champ->pc + 1 + types[0].size + types[1].size) % MEM_SIZE;
     return SUCCESS;
 }
