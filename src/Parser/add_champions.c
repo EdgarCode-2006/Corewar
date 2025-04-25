@@ -98,7 +98,7 @@ static int check_addr(vm_t *vm)
 
 static void init_flag_champ(vm_t *vm)
 {
-    int new_index = vm->champions_number - 1;
+    int new_index = vm->champions_number;
     size_t addr = 0;
 
     if (vm->flags.n_flag > 0) {

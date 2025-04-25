@@ -7,17 +7,36 @@
 
 #include "protos.h"
 
-static int loop_around(vm_t *vm, int i, size_t start_pos)
+static void fill_ids(size_t start, size_t end, vm_t *vm, size_t id)
+{
+    for (int i = start; i < end; i++) {
+        i %= MEM_SIZE;
+        vm->ram[i].id = id;
+    }
+}
+
+static int loop_around(vm_t *vm, int i, size_t start_pos,
+    uint8_t temp_ram[MEM_SIZE])
 {
     size_t overflow = (start_pos + vm->champions[i].prog_size) - MEM_SIZE;
     size_t first_chunk_size = vm->champions[i].prog_size - overflow;
 
-    if (fread(&vm->ram[start_pos].cell, first_chunk_size,
+    if (fread(&temp_ram[start_pos], first_chunk_size,
         1, vm->champions[i].file) != 1)
         return FAILURE;
     if (overflow > 0) {
-        if (fread(&vm->ram[0].cell, overflow, 1, vm->champions[i].file) != 1)
+        if (fread(&temp_ram[0], overflow, 1, vm->champions[i].file) != 1)
             return FAILURE;
+    }
+    fill_ids(start_pos, start_pos + vm->champions[i].prog_size,
+        vm, vm->champions[i].index);
+    return SUCCESS;
+}
+
+static int copy_ram(uint8_t temp_ram[MEM_SIZE], vm_t *vm)
+{
+    for (int i = 0; i < MEM_SIZE; i++) {
+        vm->ram[i].cell = temp_ram[i];
     }
     return SUCCESS;
 }
@@ -26,17 +45,20 @@ static int set_ram(vm_t *vm, int i, size_t div)
 {
     size_t start_pos = 0;
     size_t end_pos = 0;
+    uint8_t temp_ram[MEM_SIZE] = {0};
 
     if (!vm || !vm->champions[i].file)
         return FAILURE;
     start_pos = (!vm->champions[i].pc) ? (i * div) : vm->champions[i].pc;
     end_pos = start_pos + vm->champions[i].prog_size;
     if (end_pos > MEM_SIZE)
-        return loop_around(vm, i, start_pos);
-    if (fread(&vm->ram[start_pos].cell, vm->champions[i].prog_size,
+        return loop_around(vm, i, start_pos, temp_ram);
+    if (fread(&temp_ram[start_pos], vm->champions[i].prog_size,
         1, vm->champions[i].file) != 1)
         return FAILURE;
     vm->champions[i].pc = start_pos;
+    fill_ids(start_pos, end_pos,
+        vm, vm->champions[i].index);
     return SUCCESS;
 }
 

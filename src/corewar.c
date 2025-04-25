@@ -50,7 +50,9 @@ int corewar(const int argc, const char *argv[])
     if (fill_ram(&vm) == FAILURE)
         return free_vm(ERROR, vm);
     for (size_t i = 0; i < MEM_SIZE; i++) {
-        printf("%u", vm.ram[i].cell);
+        if (i % 100 == 0)
+            printf("\n");
+        printf("%lu", vm.ram[i].id);
     }
     return free_vm(SUCCESS, vm);
 }
