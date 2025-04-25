@@ -57,24 +57,31 @@ static int compare_pc(vm_t *vm, size_t pc, int j)
     return SUCCESS;
 }
 
-static int compare_index(int index, int j, vm_t *vm)
+static int find_new_index(vm_t *vm)
+{
+    int new_val = 1;
+
+    for (int i = 0; i < vm->champions_number; i++) {
+        if (vm->champions[i].index == new_val)
+            new_val += 1;
+    }
+    return new_val;
+}
+
+static void compare_index(int index, int j, vm_t *vm)
 {
     for (int i = 0; i < vm->champions_number; i++) {
         if (i == j)
             continue;
-        if (index == vm->champions[i].index) {
-            write(2, "Same index set twice.\n", 22);
-            return FAILURE;
-        }
+        if (index == vm->champions[i].index)
+            vm->champions[j].index = find_new_index(vm);
     }
-    return SUCCESS;
 }
 
 static int check_addr(vm_t *vm)
 {
     for (int i = 0; i < vm->champions_number; i++) {
-        if (compare_index(vm->champions[i].index, i, vm) == FAILURE)
-            return FAILURE;
+        compare_index(vm->champions[i].index, i, vm);
         if (vm->champions[i].pc == 0)
             continue;
         if (compare_pc(vm, vm->champions[i].pc, i) == FAILURE)
@@ -85,7 +92,7 @@ static int check_addr(vm_t *vm)
 
 static void init_flag_champ(vm_t *vm)
 {
-    int new_index = vm->champions_number;
+    int new_index = vm->champions_number - 1;
     size_t addr = 0;
 
     if (vm->flags.n_flag) {

@@ -50,8 +50,8 @@ int corewar(const int argc, const char *argv[])
         return free_vm(ERROR, vm);
     if (fill_ram(&vm) == FAILURE)
         return free_vm(ERROR, vm);
-    for (size_t i = vm.champions[0].pc; i < vm.champions[0].prog_size; i++) {
-        printf("%x\n", vm.ram[i]);
+    for (size_t i = 0; i < vm.champions_number; i++) {
+        printf("%ld", vm.champions[i].index);
     }
     return free_vm(SUCCESS, vm);
 }
