@@ -5,6 +5,7 @@
 ** add_champions.c
 */
 
+#include "macros.h"
 #include "protos.h"
 #include <stdlib.h>
 #include "my.h"
@@ -14,7 +15,6 @@ static char *get_name(FILE *file)
 {
     char name[PROG_NAME_LENGTH + 1] = {0};
     uint32_t magic_num = 0;
-    uint32_t prog_size = 0;
 
     fread(&magic_num, 4, 1, file);
     magic_num = swap_uint32(magic_num);
@@ -27,7 +27,7 @@ static char *get_name(FILE *file)
     return my_strdup(name);
 }
 
-static int init_credentials(vm_t *vm, FILE *file, champion_t *new_champ)
+static int init_credentials(vm_t *vm, FILE *file)
 {
     vm->champions[vm->champions_number - 1].name = get_name(file);
     if (!vm->champions[vm->champions_number - 1].name)
@@ -37,7 +37,7 @@ static int init_credentials(vm_t *vm, FILE *file, champion_t *new_champ)
         return FAILURE;
     vm->champions[vm->champions_number - 1].prog_size = get_prog_size(file,
         vm->champions[vm->champions_number - 1].name);
-    if (vm->champions[vm->champions_number - 1].prog_size == FAILURE)
+    if (vm->champions[vm->champions_number - 1].prog_size == 0)
         return FAILURE;
     vm->champions[vm->champions_number - 1].file = file;
     vm->champions[vm->champions_number - 1].wait_cycles = 0;
@@ -45,9 +45,9 @@ static int init_credentials(vm_t *vm, FILE *file, champion_t *new_champ)
     return SUCCESS;
 }
 
-static int compare_pc(vm_t *vm, size_t pc, int j)
+static int compare_pc(vm_t *vm, size_t pc, size_t j)
 {
-    for (int i = 0; i < vm->champions_number; i++) {
+    for (size_t i = 0; i < vm->champions_number; i++) {
         if (i == j)
             continue;
         if (vm->champions[j].index == vm->champions[i].index) {
@@ -65,20 +65,20 @@ static int compare_pc(vm_t *vm, size_t pc, int j)
     return SUCCESS;
 }
 
-static int find_new_index(vm_t *vm)
+static size_t find_new_index(vm_t *vm)
 {
-    int new_val = 1;
+    size_t new_val = 1;
 
-    for (int i = 0; i < vm->champions_number; i++) {
+    for (size_t i = 0; i < vm->champions_number; i++) {
         if (vm->champions[i].index == new_val)
             new_val += 1;
     }
     return new_val;
 }
 
-static void compare_index(int index, int j, vm_t *vm)
+static void compare_index(size_t index, size_t j, vm_t *vm)
 {
-    for (int i = 0; i < vm->champions_number; i++) {
+    for (size_t i = 0; i < vm->champions_number; i++) {
         if (i == j)
             continue;
         if (index == vm->champions[i].index) {
@@ -90,7 +90,7 @@ static void compare_index(int index, int j, vm_t *vm)
 
 static int check_addr(vm_t *vm)
 {
-    for (int i = 0; i < vm->champions_number; i++) {
+    for (size_t i = 0; i < vm->champions_number; i++) {
         if (compare_pc(vm, vm->champions[i].pc, i) == FAILURE)
             return FAILURE;
         compare_index(vm->champions[i].index, i, vm);
@@ -118,7 +118,6 @@ static int add_a_champ(vm_t *vm, FILE *file)
 {
     champion_t *new_champions = NULL;
     size_t new_size = 0;
-    champion_t *new_champ = NULL;
 
     if (!vm || !file)
         return FAILURE;
@@ -135,7 +134,7 @@ static int add_a_champ(vm_t *vm, FILE *file)
         vm->champions[vm->champions_number - 1].file = NULL;
         return FAILURE;
     }
-    return init_credentials(vm, file, vm->champions);
+    return init_credentials(vm, file);
 }
 
 int add_champions(vm_t *vm, FILE *file)

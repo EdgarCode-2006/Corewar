@@ -19,13 +19,10 @@ uint32_t intstr_add(vm_t *vm, champion_t *champ)
 {
     type_t type[3] = {0};
 
-    get_coding_bytes(type, vm->ram[champ->pc + 1].cell);
+    get_coding_bytes(type, vm, champ);
     champ->reg[type[2].value] = champ->reg[type[0].value] +
         champ->reg[type[1].value];
-    if (champ->reg[type[2].value] == 0)
-        champ->carry = 1;
-    else
-        champ->carry = 0;
+    champ->carry = (champ->reg[type[1].value] == 0) ? 1 : 0;
     champ->pc = (champ->pc + 1 + type[0].size + type[1].size + type[2].size)
         % MEM_SIZE;
     return ADD_CYCLE;

@@ -9,7 +9,7 @@
 
 static void fill_ids(size_t start, size_t end, vm_t *vm, size_t id)
 {
-    for (int i = start; i < end; i++) {
+    for (size_t i = start; i < end; i++) {
         i %= MEM_SIZE;
         vm->ram[i].id = id;
     }
@@ -35,7 +35,7 @@ static int loop_around(vm_t *vm, int i, size_t start_pos,
 
 static int copy_ram(uint8_t temp_ram[MEM_SIZE], vm_t *vm)
 {
-    for (int i = 0; i < MEM_SIZE; i++) {
+    for (size_t i = 0; i < MEM_SIZE; i++) {
         vm->ram[i].cell = temp_ram[i];
     }
     return SUCCESS;
@@ -63,10 +63,9 @@ static int set_ram(vm_t *vm, int i, size_t div, uint8_t temp_ram[MEM_SIZE])
 
 static int load_ram(vm_t *vm, size_t div)
 {
-    size_t addr_index = 0;
     uint8_t temp_ram[MEM_SIZE] = {0};
 
-    for (int i = 0; i < vm->champions_number; i++) {
+    for (size_t i = 0; i < vm->champions_number; i++) {
         fseek(vm->champions[i].file, HEADER_LENGTH, SEEK_SET);
         if (set_ram(vm, i, div, temp_ram) == FAILURE)
             return FAILURE;

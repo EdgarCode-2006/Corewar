@@ -49,8 +49,8 @@ typedef struct flag_s {
 
 typedef struct type_s {
     uint8_t value;
-    uint8_t size;
     uint8_t type;
+    uint8_t size;
 } type_t;
 
 typedef struct champion_s {

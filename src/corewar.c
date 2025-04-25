@@ -27,7 +27,7 @@ static int free_vm(int result, vm_t vm)
 {
     if (!vm.champions)
         return result;
-    for (int i = 0; i < vm.champions_number; i++) {
+    for (size_t i = 0; i < vm.champions_number; i++) {
         if (vm.champions[i].name)
             free(vm.champions[i].name);
         if (vm.champions[i].comment)
