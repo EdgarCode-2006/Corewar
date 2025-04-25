@@ -32,7 +32,7 @@ NAME 	= 	corewar
 
 TEST_NAME = unit_tests
 
-CFLAGS  =   -Iinclude -g3
+CFLAGS  =   -Iinclude -g3 -Werror -Wextra -Wall
 
 TEST_FLAGS = -lcriterion --coverage
 
