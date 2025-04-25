@@ -40,6 +40,8 @@ static int init_credentials(vm_t *vm, FILE *file, champion_t *new_champ)
     if (vm->champions[vm->champions_number - 1].prog_size == FAILURE)
         return FAILURE;
     vm->champions[vm->champions_number - 1].file = file;
+    vm->champions[vm->champions_number - 1].wait_cycles = 0;
+    vm->champions[vm->champions_number - 1].carry = false;
     return SUCCESS;
 }
 

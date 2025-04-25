@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include <sys/types.h>
 
-uint32_t get_coding_bytes(type_t *types, uint8_t coding_bytes)
+void get_coding_bytes(type_t *types, uint8_t coding_bytes)
 {
     uint8_t type = 0;
 
