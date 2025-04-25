@@ -76,5 +76,5 @@ Test(functional_test, same_n)
 {
     const char *argv[] = {"./corewar", "-n", "56", "tests/files/bill.cor", "-n", "56", "tests/files/tyron.cor", NULL};
 
-    cr_assert(corewar(7, argv) == SUCCESS);
+    cr_assert(corewar(7, argv) == ERROR);
 }
