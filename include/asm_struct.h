@@ -8,7 +8,7 @@
 #ifndef STRUCT
     #define STRUCT
     #include <stddef.h>
-#include <stdio.h>
+    #include <stdio.h>
     #include <stdint.h>
     #include <stdbool.h>
     #include "op.h"
@@ -58,6 +58,7 @@ typedef struct champion_s {
     size_t prog_size;
     size_t index;
     uint32_t wait_cycles;
+    uint32_t last_live;
     uint32_t pc;
     uint32_t address;
     uint32_t reg[REG_NUMBER];
