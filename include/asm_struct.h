@@ -7,7 +7,8 @@
 
 #ifndef STRUCT
     #define STRUCT
-    #include <stdio.h>
+    #include <stddef.h>
+#include <stdio.h>
     #include <stdint.h>
     #include <stdbool.h>
     #include "op.h"
@@ -62,11 +63,16 @@ typedef struct champion_s {
     uint32_t reg[REG_NUMBER];
 } champion_t;
 
+typedef struct ram_s {
+    uint8_t cell;
+    size_t id;
+} ram_t;
+
 typedef struct vm_s {
     uint32_t cycle;
     uint32_t cycle_to_die;
     champion_t *champions;
-    uint8_t ram[MEM_SIZE];
+    ram_t ram[MEM_SIZE];
     size_t champions_number;
     flag_t flags;
     bool carry;
