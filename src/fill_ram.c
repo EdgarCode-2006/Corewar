@@ -41,11 +41,10 @@ static int copy_ram(uint8_t temp_ram[MEM_SIZE], vm_t *vm)
     return SUCCESS;
 }
 
-static int set_ram(vm_t *vm, int i, size_t div)
+static int set_ram(vm_t *vm, int i, size_t div, uint8_t temp_ram[MEM_SIZE])
 {
     size_t start_pos = 0;
     size_t end_pos = 0;
-    uint8_t temp_ram[MEM_SIZE] = {0};
 
     if (!vm || !vm->champions[i].file)
         return FAILURE;
@@ -65,12 +64,14 @@ static int set_ram(vm_t *vm, int i, size_t div)
 static int load_ram(vm_t *vm, size_t div)
 {
     size_t addr_index = 0;
+    uint8_t temp_ram[MEM_SIZE] = {0};
 
     for (int i = 0; i < vm->champions_number; i++) {
         fseek(vm->champions[i].file, HEADER_LENGTH, SEEK_SET);
-        if (set_ram(vm, i, div) == FAILURE)
+        if (set_ram(vm, i, div, temp_ram) == FAILURE)
             return FAILURE;
     }
+    copy_ram(temp_ram, vm);
     return SUCCESS;
 }
 
