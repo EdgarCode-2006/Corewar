@@ -32,6 +32,8 @@ jobs:
         steps:
             - name: Checkout repository
               uses: actions/checkout@v4
+            - name: Make script executable
+              run: chmod +x check_coding_style.sh
             - name: Run coding style checker
               run: check.sh $(pwd) $(pwd)
             - name: Reporting Errors
