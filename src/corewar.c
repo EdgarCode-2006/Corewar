@@ -14,7 +14,6 @@
 
 static void init_vm(vm_t *vm)
 {
-    vm->carry = false;
     vm->cycle = 0;
     vm->champions = NULL;
     vm->flags.a_flag = 0;
@@ -52,7 +51,7 @@ int corewar(const int argc, const char *argv[])
     for (size_t i = 0; i < MEM_SIZE; i++) {
         if (i % 100 == 0)
             printf("\n");
-        printf("%lu", vm.ram[i].id);
+        printf("%02x", vm.ram[i].cell);
     }
     return free_vm(SUCCESS, vm);
 }
