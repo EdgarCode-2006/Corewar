@@ -12,6 +12,7 @@
     #include <stdint.h>
     #include <stdbool.h>
     #include "op.h"
+
 typedef struct label_s {
     char *label;
     int index;
@@ -47,6 +48,7 @@ typedef struct flag_s {
 } flag_t;
 
 typedef struct type_s {
+    uint8_t value;
     uint8_t size;
     uint8_t type;
 } type_t;
