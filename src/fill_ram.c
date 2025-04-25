@@ -6,18 +6,17 @@
 */
 
 #include "protos.h"
-#include "my.h"
 
 static int loop_around(vm_t *vm, int i, size_t start_pos)
 {
     size_t overflow = (start_pos + vm->champions[i].prog_size) - MEM_SIZE;
     size_t first_chunk_size = vm->champions[i].prog_size - overflow;
 
-    if (fread(&vm->ram[start_pos], first_chunk_size,
+    if (fread(&vm->ram[start_pos].cell, first_chunk_size,
         1, vm->champions[i].file) != 1)
         return FAILURE;
     if (overflow > 0) {
-        if (fread(&vm->ram[0], overflow, 1, vm->champions[i].file) != 1)
+        if (fread(&vm->ram[0].cell, overflow, 1, vm->champions[i].file) != 1)
             return FAILURE;
     }
     return SUCCESS;
@@ -34,7 +33,7 @@ static int set_ram(vm_t *vm, int i, size_t div)
     end_pos = start_pos + vm->champions[i].prog_size;
     if (end_pos > MEM_SIZE)
         return loop_around(vm, i, start_pos);
-    if (fread(&vm->ram[start_pos], vm->champions[i].prog_size,
+    if (fread(&vm->ram[start_pos].cell, vm->champions[i].prog_size,
         1, vm->champions[i].file) != 1)
         return FAILURE;
     vm->champions[i].pc = start_pos;

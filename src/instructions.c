@@ -34,7 +34,7 @@ static const instruction_func_t instruction_table[INSTRUCTIONS_NUMBER] = {
 
 static void opcodes(vm_t *vm, champion_t *champ)
 {
-    uint8_t opcode = vm->ram[champ->pc];
+    uint8_t opcode = vm->ram[champ->pc].cell;
 
     if (opcode < 1 || opcode > REG_NUMBER) {
         champ->pc = (champ->pc + 1) % MEM_SIZE;
@@ -52,7 +52,7 @@ static void loop(vm_t *vm, champion_t *champ)
         if (champ->wait_cycles == 0)
             opcodes(vm, champ);
     } else {
-        op = vm->ram[champ->pc];
+        op = vm->ram[champ->pc].cell;
         champ->wait_cycles = op == 0 || op > REG_NUMBER ? 0 :
             op_tab[op].nbr_cycles - 1;
     }

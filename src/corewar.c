@@ -10,7 +10,6 @@
 #include "macros.h"
 #include "asm_struct.h"
 #include "protos.h"
-#include "my.h"
 #include "op.h"
 
 static void init_vm(vm_t *vm)
@@ -21,7 +20,7 @@ static void init_vm(vm_t *vm)
     vm->flags.a_flag = 0;
     vm->flags.dump_flag = 0;
     vm->flags.n_flag = 0;
-    my_memset(vm->ram, 0, MEM_SIZE);
+    my_memset(vm->ram, 0, 0, MEM_SIZE);
     vm->champions_number = 0;
 }
 
@@ -50,8 +49,8 @@ int corewar(const int argc, const char *argv[])
         return free_vm(ERROR, vm);
     if (fill_ram(&vm) == FAILURE)
         return free_vm(ERROR, vm);
-    for (size_t i = 0; i < vm.champions_number; i++) {
-        printf("%ld", vm.champions[i].index);
+    for (size_t i = 0; i < MEM_SIZE; i++) {
+        printf("%u", vm.ram[i].cell);
     }
     return free_vm(SUCCESS, vm);
 }

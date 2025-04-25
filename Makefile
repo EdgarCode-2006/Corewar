@@ -13,6 +13,7 @@ SRC 	= 	src/main.c \
 			src/Parser/get_prog_size.c \
 			src/Parser/flag_parsing.c \
 			src/fill_ram.c \
+			src/my_memset.c
 
 SRC_TEST =	src/corewar.c	\
 			src/Parser/add_champions.c \
