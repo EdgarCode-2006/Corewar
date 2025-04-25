@@ -22,6 +22,7 @@ SRC_TEST =	src/corewar.c	\
 			src/Parser/get_prog_size.c \
 			src/Parser/flag_parsing.c \
 			src/fill_ram.c \
+			src/my_memset.c
 
 OBJ		=	$(SRC:.c=.o)
 
