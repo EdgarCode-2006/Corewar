@@ -51,11 +51,7 @@ int corewar(const int argc, const char *argv[])
     for (size_t i = 0; i < MEM_SIZE; i++) {
         if (i % 100 == 0)
             printf("\n");
-<<<<<<< HEAD
         printf("%u", vm.ram[i].cell);
-=======
-        printf("%02x", vm.ram[i].cell);
->>>>>>> refs/remotes/origin/main
     }
     return free_vm(SUCCESS, vm);
 }
