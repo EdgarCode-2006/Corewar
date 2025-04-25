@@ -32,12 +32,12 @@ jobs:
         steps:
             - name: Checkout repository
               uses: actions/checkout@v4
-            - name: Make script executable
-              run: chmod +x check_coding_style.sh
             - name: Run coding style checker
+              working-directory: ${{ github.workspace }}
               run: check.sh $(pwd) $(pwd)
             - name: Reporting Errors
-              run: ./check_coding_style.sh
+              working-directory: ${{ github.workspace }}
+              run: bash .github/workflows/check_coding_style.sh
     check_program_compilation:
         needs: check_coding_style
         if: success()
