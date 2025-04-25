@@ -20,7 +20,7 @@ void get_coding_bytes(type_t *types, vm_t *vm, champion_t *champ)
     if (!types || !vm || !champ)
         return;
     for (size_t i = 0; i < 3; i++) {
-        address = champ->pc + 2 + i;
+        address = champ->pc + 2 + i % MEM_SIZE;
         type = (coding_bytes >> (6 - 2 * i) & 0x03);
         types[i] = (type_t){FAILURE, FAILURE, FAILURE};
         if (type == 1)
