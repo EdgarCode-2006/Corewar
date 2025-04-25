@@ -26,6 +26,6 @@ uint32_t instruction_lld(vm_t *vm, champion_t *champ);
 uint32_t instruction_lldi(vm_t *vm, champion_t *champ);
 uint32_t instruction_lfork(vm_t *vm, champion_t *champ);
 uint32_t instruction_aff(vm_t *vm, champion_t *champ);
-void get_coding_bytes(type_t *types, uint8_t coding_bytes);
+void get_coding_bytes(type_t *types, vm_t *vm, champion_t *champ);
 
 #endif /* !INSTRUCTIONS_H_ */

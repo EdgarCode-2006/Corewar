@@ -11,27 +11,23 @@
 #include <stdint.h>
 #include <sys/types.h>
 
-void get_coding_bytes(type_t *types, uint8_t coding_bytes)
+void get_coding_bytes(type_t *types, vm_t *vm, champion_t *champ)
 {
     uint8_t type = 0;
+    uint8_t coding_bytes = vm->ram[champ->pc + 1].cell;
+    size_t address = 0;
 
-    if (!types)
+    if (!types || !vm || !champ)
         return;
     for (size_t i = 0; i < 3; i++) {
+        address = champ->pc + 2 + i;
         type = (coding_bytes >> (6 - 2 * i) & 0x03);
-        switch (type) {
-            case 1:
-                types[i] = (type_t){type, T_REG, REG_SIZE};
-                break;
-            case 2:
-                types[i] = (type_t){type, T_IND, IND_SIZE};
-                break;
-            case 3:
-                types[i] = (type_t){type, T_DIR, DIR_SIZE};
-                break;
-            default:
-                types[i] = (type_t){type, FAILURE, FAILURE};
-                break;
-        }
+        types[i] = (type_t){FAILURE, FAILURE, FAILURE};
+        if (type == 1)
+            types[i] = (type_t){vm->ram[address].cell, T_REG, REG_SIZE};
+        if (type == 2)
+            types[i] = (type_t){vm->ram[address].cell, T_IND, IND_SIZE};
+        if (type == 3)
+            types[i] = (type_t){vm->ram[address].cell, T_DIR, DIR_SIZE};
     }
 }

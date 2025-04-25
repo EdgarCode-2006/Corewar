@@ -16,7 +16,7 @@ uint32_t instruction_sub(vm_t *vm, champion_t *champ)
 {
     type_t type[3] = {0};
 
-    get_coding_bytes(type, vm->ram[champ->pc + 1].cell);
+    get_coding_bytes(type, vm, champ);
     champ->reg[type[2].value] = champ->reg[type[0].value] -
         champ->reg[type[1].value];
     champ->carry = (champ->reg[type[1].value] == 0) ? 1 : 0;
