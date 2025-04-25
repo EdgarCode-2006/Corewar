@@ -5,8 +5,10 @@
 ** st.c
 */
 
-#include "asm_struct.h"
-#include "macros.h"
+#include "../../include/asm_struct.h"
+#include "../../include/macros.h"
+#include "../../include/instructions.h"
+#include <unistd.h>
 
 /*
     PC + 34 % IDX_MOD into r3.
@@ -17,5 +19,17 @@
 */
 uint32_t instruction_st(vm_t *vm, champion_t *champ)
 {
-    return SUCCESS;
+    type_t byte[3] = {0};
+
+    get_coding_bytes(byte, vm->ram[champ->pc + 1].cell);
+    if (byte[0].type != T_REG) {
+        write(2, "Invalid expresion for st.\n", 26);
+        return FAILURE;
+    }
+    if (byte[1].type == T_REG)
+        champ->reg[byte[1].value] = champ->reg[byte[0].value];
+    else
+        vm->ram[byte[1].value].cell = (champ->reg[byte[0].value] % MEM_SIZE);
+    champ->pc += 4;
+    return ST_CYCLE;
 }

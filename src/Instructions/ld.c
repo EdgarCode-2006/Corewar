@@ -28,5 +28,5 @@ uint32_t instruction_ld(vm_t *vm, champion_t *champ)
     else
         champ->carry = 0;
     champ->pc = (champ->pc + 1 + types[0].size + types[1].size) % MEM_SIZE;
-    return SUCCESS;
+    return LD_CYCLE;
 }

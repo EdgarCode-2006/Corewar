@@ -9,6 +9,22 @@
     #define INSTRUCTIONS_H_
     #define INSTRUCTIONS_NUMBER 17
     #include "asm_struct.h"
+    #define LIVE_CYCLE 10
+    #define LD_CYCLE 5
+    #define ST_CYCLE 5
+    #define SUB_CYCLE 10
+    #define ADD_CYCLE 10
+    #define AND_CYCLE 6
+    #define OR_CYCLE 6
+    #define XOR_CYCLE 6
+    #define ZJUMP_CYCLE 20
+    #define LDI_CYCLE 25
+    #define STI_CYCLE 25
+    #define FORK_CYCLE 800
+    #define LLD_CYCLE 10
+    #define LLDI_CYCLE 50
+    #define LFORK_CYCLE 1000
+    #define AFF_CYCLE 2
 
 uint32_t instruction_live(vm_t *vm, champion_t *champ);
 uint32_t instruction_ld(vm_t *vm, champion_t *champ);

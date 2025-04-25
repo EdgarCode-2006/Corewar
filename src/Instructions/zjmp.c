@@ -7,6 +7,7 @@
 
 #include "asm_struct.h"
 #include "macros.h"
+#include "instructions.h"
 
 /*
     takes 1 parameter, which must be an index. It jumps to this index if the
@@ -15,5 +16,5 @@
 */
 uint32_t instruction_zjmp(vm_t *vm, champion_t *champ)
 {
-    return SUCCESS;
+    return ZJUMP_CYCLE;
 }

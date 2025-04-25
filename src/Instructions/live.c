@@ -7,6 +7,7 @@
 
 #include "asm_struct.h"
 #include "macros.h"
+#include "instructions.h"
 
 /*
     takes 1 parameter: 4 bytes that represent the player’s number.
@@ -17,5 +18,5 @@ uint32_t instruction_live(vm_t *vm, champion_t *champ)
     champ->last_live = vm->cycle;
     printf("The player %lu(%s) is alive.\n", champ->index, champ->name);
     champ->pc = (champ->pc + 1 + DIR_SIZE) % MEM_SIZE;
-    return SUCCESS;
+    return LIVE_CYCLE;
 }

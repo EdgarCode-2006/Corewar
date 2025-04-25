@@ -6,6 +6,7 @@
 */
 
 #include "asm_struct.h"
+#include "instructions.h"
 #include "macros.h"
 
 /*
@@ -16,5 +17,5 @@
 */
 uint32_t instruction_aff(vm_t *vm, champion_t *champ)
 {
-    return SUCCESS;
+    return AFF_CYCLE;
 }

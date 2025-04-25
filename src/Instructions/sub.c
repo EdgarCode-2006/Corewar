@@ -25,5 +25,5 @@ uint32_t instruction_sub(vm_t *vm, champion_t *champ)
         champ->carry = 0;
     champ->pc = (champ->pc + 1 + type[0].size + type[1].size + type[2].size)
         % MEM_SIZE;
-    return SUCCESS;
+    return SUB_CYCLE;
 }

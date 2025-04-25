@@ -7,6 +7,7 @@
 
 #include "asm_struct.h"
 #include "macros.h"
+#include "instructions.h"
 
 /*
     takes 3 parameters. The first one must be a register. The other two can be
@@ -15,5 +16,5 @@
 */
 uint32_t instruction_sti(vm_t *vm, champion_t *champ)
 {
-    return SUCCESS;
+    return STI_CYCLE;
 }

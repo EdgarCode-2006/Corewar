@@ -7,6 +7,7 @@
 
 #include "asm_struct.h"
 #include "macros.h"
+#include "instructions.h"
 
 /*
     takes 3 parameters. The first two must be indexes or registers, the third
@@ -17,5 +18,5 @@
 */
 uint32_t instruction_ldi(vm_t *vm, champion_t *champ)
 {
-    return SUCCESS;
+    return LDI_CYCLE;
 }
