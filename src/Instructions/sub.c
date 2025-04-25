@@ -6,6 +6,7 @@
 */
 
 #include "asm_struct.h"
+#include "instructions.h"
 #include "macros.h"
 
 /*
@@ -13,7 +14,16 @@
 */
 uint32_t instruction_sub(vm_t *vm, champion_t *champ)
 {
-    champ->reg[2] = champ->reg[0] - champ->reg[1];
-    champ->pc += 5;
+    type_t type[3] = {0};
+
+    get_coding_bytes(type, vm->ram[champ->pc + 1].cell);
+    champ->reg[type[2].value] = champ->reg[type[0].value] -
+        champ->reg[type[1].value];
+    if (champ->reg[type[2].value] == 0)
+        champ->carry = 1;
+    else
+        champ->carry = 0;
+    champ->pc = (champ->pc + 1 + type[0].size + type[1].size + type[2].size)
+        % MEM_SIZE;
     return SUCCESS;
 }
