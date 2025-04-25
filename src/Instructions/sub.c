@@ -13,5 +13,7 @@
 */
 uint32_t instr_sub(vm_t *vm, champion_t *champ)
 {
+    champ->reg[2] = champ->reg[0] - champ->reg[1];
+    champ->pc += 5;
     return SUCCESS;
 }

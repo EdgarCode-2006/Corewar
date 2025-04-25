@@ -7,6 +7,7 @@
 
 #include "asm_struct.h"
 #include "instructions.h"
+#include "macros.h"
 
 /*
     takes 3 registers as parameters. It adds the content of the first two and
@@ -14,10 +15,9 @@
     modifies the carry. add r2, r3, r5 adds the content of r2 and r3 and puts
     the result into r5.
 */
-void instr_add(vm_t *vm, champion_t *champ)
+uint32_t intstr_add(vm_t *vm, champion_t *champ)
 {
-    uint8_t byte[3];
-
-    get_coding_bytes(byte, vm->ram[champ->pc]);
-    return;
+    champ->reg[2] = champ->reg[0] + champ->reg[1];
+    champ->pc += 5;
+    return SUCCESS;
 }
