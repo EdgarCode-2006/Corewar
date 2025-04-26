@@ -45,5 +45,6 @@ uint32_t instruction_aff(vm_t *vm, champion_t *champ);
 void get_coding_bytes(type_t *types, vm_t *vm, champion_t *champ);
 uint32_t get_value(vm_t *vm, champion_t *champ, uint8_t size);
 int instructions(vm_t *vm);
+void write_to_ram(vm_t *vm, uint32_t value, size_t addr, uint8_t size);
 
 #endif /* !INSTRUCTIONS_H_ */

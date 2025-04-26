@@ -19,12 +19,13 @@
 uint32_t instruction_sti(vm_t *vm, champion_t *champ)
 {
     type_t byte[3] = {0};
-    size_t add = 0;
+    uint32_t addr = 0;
 
     get_coding_bytes(byte, vm, champ);
     if (byte[0].type != T_REG)
         return write(2, "Invalid expression for sti.\n", 27), FAILURE;
-    add = champ->pc + champ->reg[byte[1].value] + champ->reg[byte[2].value];
-    vm->ram[(add % IDX_MOD)].cell = champ->reg[byte[0].value];
+    addr = (champ->pc + (champ->reg[byte[1].value] +
+        champ->reg[byte[2].value]) % IDX_MOD) % MEM_SIZE;
+    write_to_ram(vm, champ->reg[byte[0].value], addr, DIR_SIZE);
     return STI_CYCLE;
 }

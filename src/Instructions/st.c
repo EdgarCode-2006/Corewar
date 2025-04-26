@@ -20,7 +20,7 @@
 uint32_t instruction_st(vm_t *vm, champion_t *champ)
 {
     type_t byte[3] = {0};
-    size_t add = 0;
+    uint32_t addr = 0;
 
     get_coding_bytes(byte, vm, champ);
     if (byte[0].type != T_REG)
@@ -28,8 +28,9 @@ uint32_t instruction_st(vm_t *vm, champion_t *champ)
     if (byte[1].type == T_REG) {
         champ->reg[byte[1].value] = champ->reg[byte[0].value];
     } else {
-        add = champ->pc + champ->reg[byte[1].value];
-        vm->ram[(add % IND_SIZE)].cell = champ->reg[byte[0].value];
+        addr = champ->pc + champ->reg[byte[1].value] % IDX_MOD;
+        write_to_ram(vm, champ->reg[byte[0].value],
+            addr % MEM_SIZE, DIR_SIZE);
     }
     return ST_CYCLE;
 }

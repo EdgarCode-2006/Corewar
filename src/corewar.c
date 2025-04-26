@@ -30,6 +30,10 @@ static int free_vm(int result, vm_t vm)
     if (!vm.champions)
         return result;
     for (size_t i = 0; i < vm.champions_number; i++) {
+        if (vm.champions[i].children) {
+            delete_parent(&vm.champions[i]);
+            continue;
+        }
         if (vm.champions[i].name)
             free(vm.champions[i].name);
         if (vm.champions[i].comment)
@@ -38,7 +42,8 @@ static int free_vm(int result, vm_t vm)
             fclose(vm.champions[i].file);
     }
     free(vm.champions);
-    return result;}
+    return result;
+}
 
 int corewar(const int argc, const char *argv[])
 {
@@ -54,6 +59,6 @@ int corewar(const int argc, const char *argv[])
             printf("\n");
         printf("%02x ", vm.ram[i].cell);
     }
-    printf("\n%d", instructions(&vm));
+//    printf("\n%d", instructions(&vm));
     return free_vm(SUCCESS, vm);
 }
