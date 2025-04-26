@@ -99,10 +99,6 @@ int instructions(vm_t *vm)
             vm->cycle = 0;
             vm->cycle_to_die -= CYCLE_DELTA;
         }
-        if (vm->cycle == vm->flags.dump_flag)
-            copy_ram(vm->ram, dump_ram);
     }
-    if (vm->flags.dump_flag != 0)
-        print_dump(dump_ram);
     return SUCCESS;
 }
