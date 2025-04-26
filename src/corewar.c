@@ -38,8 +38,7 @@ static int free_vm(int result, vm_t vm)
             fclose(vm.champions[i].file);
     }
     free(vm.champions);
-    return result;
-}
+    return result;}
 
 int corewar(const int argc, const char *argv[])
 {

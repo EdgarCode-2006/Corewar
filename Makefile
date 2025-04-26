@@ -16,6 +16,7 @@ SRC 	= 	src/main.c \
 			src/fill_ram.c \
 			src/my_memset.c	\
 			src/op.c	\
+			src/delete_parent.c \
 			src/instructions.c	\
 			src/Instructions/add.c	\
 			src/Instructions/aff.c	\

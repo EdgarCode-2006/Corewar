@@ -34,32 +34,38 @@ static const instruction_func_t instruction_table[INSTRUCTIONS_NUMBER] = {
     instruction_aff
 };
 
-static void opcodes(vm_t *vm, champion_t *champ)
+static int opcodes(vm_t *vm, champion_t *champ)
 {
     uint8_t opcode = vm->ram[champ->pc].cell;
 
     if (opcode < 1 || opcode > REG_NUMBER) {
-        // champ->pc = (champ->pc + 1) % MEM_SIZE;
-        return;
+        return FAILURE;
     }
     champ->wait_cycles = instruction_table[opcode](vm, champ);
+    return SUCCESS;
 }
 
-static void loop(vm_t *vm, champion_t *champ)
+static int loop(vm_t *vm, champion_t *champ)
 {
     uint8_t op = 0;
+    int result = SUCCESS;
 
     if (champ->wait_cycles > 0) {
         champ->wait_cycles--;
         if (champ->wait_cycles == 0) {
             printf("%s %u\n", champ->name, vm->ram[champ->pc].cell);
-            opcodes(vm, champ);
+            result = opcodes(vm, champ);
         }
     } else {
         op = vm->ram[champ->pc].cell;
         champ->wait_cycles = op == 0 || op > REG_NUMBER ? 0 :
             op_tab[op].nbr_cycles - 1;
     }
+    if (result == FAILURE)
+        return FAILURE;
+    for (champion_t *temp = champ->children; temp; temp = temp->next)
+        loop(vm, temp);
+    return SUCCESS;
 }
 
 static void print_dump(size_t cycle_nbr, vm_t *vm)
@@ -77,12 +83,19 @@ static void print_dump(size_t cycle_nbr, vm_t *vm)
 
 int instructions(vm_t *vm)
 {
+    int result = SUCCESS;
+
     while (vm->cycle_to_die > 0 && vm->champions_number > 0) {
-        for (size_t i = 0; i < vm->champions_number; i++)
-            loop(vm, &vm->champions[i]);
+        for (size_t i = 0; i < vm->champions_number && result == SUCCESS; i++)
+            result = loop(vm, &vm->champions[i]);
+        if (result == FAILURE)
+            return FAILURE;
         vm->cycle++;
-        if (vm->cycle == vm->cycle_to_die)
-            continue;
+        if (vm->cycle == vm->cycle_to_die) {
+            vm->cycle = 0;
+            vm->cycle_to_die -= CYCLE_DELTA;
+        }
+        print_dump(vm->cycle, vm);
     }
     return SUCCESS;
 }

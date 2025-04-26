@@ -13,8 +13,6 @@ void delete_parent(champion_t *parent)
 {
     if (!parent)
         return;
-    if (parent->file)
-        fclose(parent->file);
     if (parent->name)
         free(parent->name);
     if (parent->comment)
