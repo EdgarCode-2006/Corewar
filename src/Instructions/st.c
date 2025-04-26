@@ -26,11 +26,12 @@ uint32_t instruction_st(vm_t *vm, champion_t *champ)
     if (byte[0].type != T_REG)
         return write(2, "Invalid expression for sti.\n", 27), FAILURE;
     if (byte[1].type == T_REG) {
-    champ->reg[byte[1].value] = champ->reg[byte[0].value];
+        champ->reg[byte[1].value] = champ->reg[byte[0].value];
     } else {
-    add = champ->pc + champ->reg[byte[1].value];
-    vm->ram[(add % IND_SIZE)].cell = champ->reg[byte[0].value];
+        add = champ->pc + champ->reg[byte[1].value];
+        vm->ram[(add % IND_SIZE)].cell = champ->reg[byte[0].value];
     }
-    champ->pc += 4;
+    champ->pc = (champ->pc + 2 + byte[0].size + byte[1].size)
+        % MEM_SIZE;
     return ST_CYCLE;
 }

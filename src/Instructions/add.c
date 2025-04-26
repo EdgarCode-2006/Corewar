@@ -15,7 +15,7 @@
     modifies the carry. add r2, r3, r5 adds the content of r2 and r3 and puts
     the result into r5.
 */
-uint32_t intstr_add(vm_t *vm, champion_t *champ)
+uint32_t instruction_add(vm_t *vm, champion_t *champ)
 {
     type_t type[3] = {0};
 
@@ -23,7 +23,7 @@ uint32_t intstr_add(vm_t *vm, champion_t *champ)
     champ->reg[type[2].value] = champ->reg[type[0].value] +
         champ->reg[type[1].value];
     champ->carry = (champ->reg[type[1].value] == 0) ? 1 : 0;
-    champ->pc = (champ->pc + 1 + type[0].size + type[1].size + type[2].size)
+    champ->pc = (champ->pc + 2 + type[0].size + type[1].size + type[2].size)
         % MEM_SIZE;
     return ADD_CYCLE;
 }

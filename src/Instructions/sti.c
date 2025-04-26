@@ -8,6 +8,7 @@
 #include "asm_struct.h"
 #include "macros.h"
 #include "instructions.h"
+#include <stdio.h>
 #include <unistd.h>
 
 /*
@@ -25,6 +26,7 @@ uint32_t instruction_sti(vm_t *vm, champion_t *champ)
         return write(2, "Invalid expression for sti.\n", 27), FAILURE;
     add = champ->pc + champ->reg[byte[1].value] + champ->reg[byte[2].value];
     vm->ram[(add % IDX_MOD)].cell = champ->reg[byte[0].value];
-    champ->pc += 5;
+    champ->pc = (champ->pc + 2 + byte[0].size + byte[1].size + byte[2].size)
+        % MEM_SIZE;
     return STI_CYCLE;
 }

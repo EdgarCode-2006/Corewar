@@ -14,7 +14,26 @@ SRC 	= 	src/main.c \
 			src/Parser/flag_parsing.c \
 			src/add_child.c \
 			src/fill_ram.c \
-			src/my_memset.c
+			src/my_memset.c	\
+			src/op.c	\
+			src/instructions.c	\
+			src/Instructions/add.c	\
+			src/Instructions/aff.c	\
+			src/Instructions/and.c	\
+			src/Instructions/fork.c	\
+			src/Instructions/get_coding_bytes.c	\
+			src/Instructions/ld.c	\
+			src/Instructions/ldi.c	\
+			src/Instructions/lfork.c	\
+			src/Instructions/live.c	\
+			src/Instructions/lld.c	\
+			src/Instructions/lldi.c	\
+			src/Instructions/or.c	\
+			src/Instructions/st.c	\
+			src/Instructions/sti.c	\
+			src/Instructions/sub.c	\
+			src/Instructions/xor.c	\
+			src/Instructions/zjmp.c	\
 
 SRC_TEST =	src/corewar.c	\
 			src/Parser/add_champions.c \
@@ -23,7 +42,8 @@ SRC_TEST =	src/corewar.c	\
 			src/Parser/get_prog_size.c \
 			src/Parser/flag_parsing.c \
 			src/fill_ram.c \
-			src/my_memset.c
+			src/my_memset.c	\
+			src/instructions.c
 
 OBJ		=	$(SRC:.c=.o)
 
@@ -33,7 +53,7 @@ NAME 	= 	corewar
 
 TEST_NAME = unit_tests
 
-CFLAGS  =   -Iinclude -g3 -Werror -Wextra -Wall
+CFLAGS  =   -Iinclude -g3 -Werror -Wextra
 
 TEST_FLAGS = -lcriterion --coverage
 
