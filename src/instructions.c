@@ -36,6 +36,7 @@ static const instruction_func_t instruction_table[INSTRUCTIONS_NUMBER] = {
 };
 
 static void opcodes(vm_t *vm, champion_t *champ)
+static void opcodes(vm_t *vm, champion_t *champ)
 {
     champ->pc = champ->pc > champ->address + champ->prog_size ? champ->address : champ->pc;
     uint8_t opcode = vm->ram[champ->pc].cell;
@@ -50,6 +51,7 @@ static void opcodes(vm_t *vm, champion_t *champ)
 }
 
 static void loop(vm_t *vm, champion_t *champ)
+static void loop(vm_t *vm, champion_t *champ)
 {
     uint8_t op = 0;
     
@@ -62,17 +64,23 @@ static void loop(vm_t *vm, champion_t *champ)
     }
 }
 
-static void print_dump(size_t cycle_nbr, vm_t *vm)
+static void print_dump(ram_t dump_ram[])
 {
-    if (cycle_nbr != vm->flags.dump_flag)
-        return;
     for (size_t i = 0; i < MEM_SIZE; i++) {
         if ((i % 32) == 0)
             write(1, "\n", 1);
-        my_put_nbr(vm->ram[i].cell, STDOUT_FILENO);
+        my_put_nbr(dump_ram[i].cell, STDOUT_FILENO);
         write(1, " ", 1);
     }
     write(1, "\n", 1);
+}
+
+static void copy_ram(ram_t src[], ram_t dest[])
+{
+    for (int i = 0; i < MEM_SIZE; i++) {
+        src[i].id = dest[i].id;
+        src[i].cell = dest[i].cell;
+    }
 }
 
 int instructions(vm_t *vm)

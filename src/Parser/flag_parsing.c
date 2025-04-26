@@ -22,6 +22,10 @@ static int check_dump(vm_t *vm, char const *argv[], int *i)
 {
     if (!my_strcmp(argv[*i], "-dump")) {
         vm->flags.dump_flag = my_getnbr(argv[*i + 1]);
+        if (!vm->flags.dump_flag) {
+            write(STDERR, "Invalid dump value.\n", 20);
+            return FAILURE;
+        }
         *i += 1;
         return SUCCESS;
     }
@@ -89,10 +93,6 @@ static int manage_args(char const *argv[], int *i, vm_t *vm)
     }
     if (check_arg(argv, i, vm) == FAILURE)
         return FAILURE;
-    if (vm->flags.n_flag == 0) {
-        write(STDERR, "Champion id cannot be 0.\n", 25);
-        return FAILURE;
-    }
     return SUCCESS;
 }
 

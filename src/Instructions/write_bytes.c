@@ -18,7 +18,7 @@ void write_to_ram(vm_t *vm, uint32_t value, size_t addr, uint8_t size)
         return;
     for (uint32_t i = 0; i < size; i++) {
         new = (value >> (6 - 2 * i)) & 0x3;
-        vm->ram[addr + i].cell = new;
+        vm->ram[(addr + i) % MEM_SIZE].cell = new;
     }
     for (size_t i = 0; i < MEM_SIZE; i++) {
         if (i % 100 == 0)
