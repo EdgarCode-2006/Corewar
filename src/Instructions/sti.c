@@ -8,6 +8,7 @@
 #include "asm_struct.h"
 #include "macros.h"
 #include "instructions.h"
+#include <unistd.h>
 
 /*
     takes 3 parameters. The first one must be a register. The other two can be
@@ -16,5 +17,14 @@
 */
 uint32_t instruction_sti(vm_t *vm, champion_t *champ)
 {
+    type_t byte[3] = {0};
+    size_t add = 0;
+
+    get_coding_bytes(byte, vm, champ);
+    if (byte[0].type != T_REG)
+        return write(2, "Invalid expression for sti.\n", 27), FAILURE;
+    add = champ->pc + champ->reg[byte[1].value] + champ->reg[byte[2].value];
+    vm->ram[(add % MEM_SIZE)].cell = champ->reg[byte[0].value];
+    champ->pc += 5;
     return STI_CYCLE;
 }
