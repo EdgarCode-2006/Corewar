@@ -44,10 +44,9 @@ static void opcodes(vm_t *vm, champion_t *champ)
     champ->wait_cycles = instruction_table[opcode](vm, champ);
 }
 
-static int loop(vm_t *vm, champion_t *champ)
+static void loop(vm_t *vm, champion_t *champ)
 {
     uint8_t op = 0;
-    int result = SUCCESS;
 
     if (champ->wait_cycles > 0) {
         champ->wait_cycles--;
@@ -60,9 +59,6 @@ static int loop(vm_t *vm, champion_t *champ)
         champ->wait_cycles = op == 0 || op > REG_NUMBER ? 0 :
             op_tab[op].nbr_cycles - 1;
     }
-    if (result == FAILURE)
-        return FAILURE;
-    return SUCCESS;
 }
 
 static void print_dump(ram_t dump_ram[])
@@ -91,9 +87,7 @@ int instructions(vm_t *vm)
 
     while (vm->cycle_to_die > 0 && vm->champions_number > 0) {
         for (size_t i = 0; i < vm->champions_number && result == SUCCESS; i++)
-            result = loop(vm, &vm->champions[i]);
-        if (result == FAILURE)
-            return FAILURE;
+            loop(vm, &vm->champions[i]);
         vm->cycle++;
         if (vm->cycle == vm->cycle_to_die) {
             vm->cycle = 0;
