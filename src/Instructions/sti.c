@@ -8,6 +8,7 @@
 #include "asm_struct.h"
 #include "macros.h"
 #include "instructions.h"
+#include "op.h"
 #include <stdio.h>
 #include <unistd.h>
 
@@ -22,6 +23,7 @@ uint32_t instruction_sti(vm_t *vm, champion_t *champ)
     uint32_t addr = 0;
 
     get_coding_bytes(byte, vm, champ);
+    printf("PC = %u\n", champ->pc);
     if (byte[0].type != T_REG)
         return write(2, "Invalid expression for sti.\n", 27), FAILURE;
     addr = (champ->pc + (champ->reg[byte[1].value] +

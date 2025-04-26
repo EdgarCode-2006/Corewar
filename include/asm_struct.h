@@ -48,7 +48,7 @@ typedef struct flag_s {
 } flag_t;
 
 typedef struct type_s {
-    uint8_t value;
+    uint32_t value;
     uint8_t type;
     uint8_t size;
 } type_t;
