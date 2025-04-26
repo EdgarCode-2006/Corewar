@@ -25,6 +25,5 @@ uint32_t instruction_fork(vm_t *vm, champion_t *champ)
     get_coding_bytes(type, vm, champ);
     new_pc = (champ->pc + type[0].value) % IDX_MOD;
     add_child(champ, vm, new_pc % MEM_SIZE);
-    champ->pc += (1 + type[0].size) % MEM_SIZE;
     return FORK_CYCLE;
 }

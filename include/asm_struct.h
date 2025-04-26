@@ -42,9 +42,9 @@ typedef struct bin_s {
 } bin_t;
 
 typedef struct flag_s {
-    int a_flag;
-    int n_flag;
-    int dump_flag;
+    size_t a_flag;
+    size_t n_flag;
+    size_t dump_flag;
 } flag_t;
 
 typedef struct type_s {

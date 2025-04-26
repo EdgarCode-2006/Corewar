@@ -9,7 +9,9 @@
 #include "macros.h"
 #include "op.h"
 #include <stddef.h>
+#include <unistd.h>
 #include <stdint.h>
+#include "my.h"
 #include "instructions.h"
 
 static const instruction_func_t instruction_table[INSTRUCTIONS_NUMBER] = {
@@ -58,6 +60,19 @@ static void loop(vm_t *vm, champion_t *champ)
         champ->wait_cycles = op == 0 || op > REG_NUMBER ? 0 :
             op_tab[op].nbr_cycles - 1;
     }
+}
+
+static void print_dump(size_t cycle_nbr, vm_t *vm)
+{
+    if (cycle_nbr != vm->flags.dump_flag)
+        return;
+    for (size_t i = 0; i < MEM_SIZE; i++) {
+        if ((i % 32) == 0)
+            write(1, "\n", 1);
+        my_put_nbr(vm->ram[i].cell, STDOUT_FILENO);
+        write(1, " ", 1);
+    }
+    write(1, "\n", 1);
 }
 
 int instructions(vm_t *vm)

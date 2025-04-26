@@ -12,8 +12,6 @@
 static int is_num(char const *str)
 {
     for (int i = 0; str[i]; i++) {
-        if (str[i] == '-')
-            continue;
         if (str[i] < '0' || str[i] > '9')
             return 0;
     }
@@ -24,8 +22,6 @@ static int check_dump(vm_t *vm, char const *argv[], int *i)
 {
     if (!my_strcmp(argv[*i], "-dump")) {
         vm->flags.dump_flag = my_getnbr(argv[*i + 1]);
-        if (vm->flags.dump_flag < 0)
-            return FAILURE;
         *i += 1;
         return SUCCESS;
     }
@@ -38,7 +34,8 @@ static int check_arg(char const *argv[], int *i, vm_t *vm)
         !argv[*i][0])
         return FAILURE;
     if (!is_num(argv[*i + 1]))
-        return write(STDERR, "Flag input must be a number.\n", 29), FAILURE;
+        return write(STDERR, "Flag input must be a positive number.\n", 29),
+            FAILURE;
     switch (argv[*i][1]) {
         case 'n':
             vm->flags.n_flag = my_getnbr(argv[*i + 1]);
@@ -92,8 +89,8 @@ static int manage_args(char const *argv[], int *i, vm_t *vm)
     }
     if (check_arg(argv, i, vm) == FAILURE)
         return FAILURE;
-    if (vm->flags.a_flag < 0 || vm->flags.n_flag < 0) {
-        write(STDERR, "Input flag value cannot be negative.\n", 37);
+    if (vm->flags.n_flag == 0) {
+        write(STDERR, "Champion id cannot be 0.\n", 25);
         return FAILURE;
     }
     return SUCCESS;

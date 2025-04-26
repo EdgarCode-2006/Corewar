@@ -39,6 +39,5 @@ uint32_t instruction_ldi(vm_t *vm, champion_t *champ)
     for (size_t i = (champ->pc + s_value) % IDX_MOD; i < REG_SIZE; i++)
         champ->reg[types[2].value] += vm->ram[i].cell;
     champ->carry = (champ->reg[types[1].value] == 0) ? 1 : 0;
-    champ->pc = (champ->pc + 1 + types[0].size + types[1].size) % MEM_SIZE;
     return LD_CYCLE;
 }

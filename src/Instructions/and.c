@@ -23,7 +23,5 @@ uint32_t instruction_and(vm_t *vm, champion_t *champ)
     champ->reg[type[2].value] = champ->reg[type[0].value] &
         champ->reg[type[1].value];
     champ->carry = (champ->reg[type[1].value] == 0) ? 1 : 0;
-    champ->pc = (champ->pc + 2 + type[0].size + type[1].size + type[2].size)
-    % MEM_SIZE;
     return AND_CYCLE;
 }
