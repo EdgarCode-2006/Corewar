@@ -42,6 +42,8 @@ static int init_credentials(vm_t *vm, FILE *file)
     vm->champions[vm->champions_number - 1].file = file;
     vm->champions[vm->champions_number - 1].wait_cycles = 0;
     vm->champions[vm->champions_number - 1].carry = false;
+    vm->champions[vm->champions_number - 1].children = NULL;
+    vm->champions[vm->champions_number - 1].next = NULL;
     return SUCCESS;
 }
 

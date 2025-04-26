@@ -8,6 +8,7 @@
 #include "asm_struct.h"
 #include "instructions.h"
 #include "macros.h"
+#include <unistd.h>
 
 /*
     takes 1 parameter, which must be a register. It displays on the standard
@@ -17,5 +18,14 @@
 */
 uint32_t instruction_aff(vm_t *vm, champion_t *champ)
 {
+    type_t type[3] = {0};
+    char temp = '\0';
+
+    get_coding_bytes(type, vm, champ);
+    if (type[0].type != T_REG)
+        return write(2, "Invalid aff input.\n", 19), CYCLES_ERROR;
+    temp = type[0].value % 256;
+    if (write(1, &temp, 1) == -1)
+        return CYCLES_ERROR;
     return AFF_CYCLE;
 }

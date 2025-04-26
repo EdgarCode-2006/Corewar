@@ -12,6 +12,7 @@ SRC 	= 	src/main.c \
 			src/Parser/get_comment.c \
 			src/Parser/get_prog_size.c \
 			src/Parser/flag_parsing.c \
+			src/add_child.c \
 			src/fill_ram.c \
 			src/my_memset.c
 

@@ -65,6 +65,8 @@ typedef struct champion_s {
     uint32_t address;
     uint32_t reg[REG_NUMBER];
     bool carry;
+    struct champion_s *children;
+    struct champion_s *next;
 } champion_t;
 
 typedef struct ram_s {

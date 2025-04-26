@@ -16,5 +16,10 @@
 */
 uint32_t instruction_zjmp(vm_t *vm, champion_t *champ)
 {
+    type_t type[3] = {0};
+
+    get_coding_bytes(type, vm, champ);
+    if (champ->carry == 1)
+        champ->pc = (champ->pc + type[0].value) % IDX_MOD;
     return ZJUMP_CYCLE;
 }

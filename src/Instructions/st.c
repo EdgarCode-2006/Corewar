@@ -29,7 +29,7 @@ uint32_t instruction_st(vm_t *vm, champion_t *champ)
     champ->reg[byte[1].value] = champ->reg[byte[0].value];
     } else {
     add = champ->pc + champ->reg[byte[1].value];
-    vm->ram[(add % MEM_SIZE)].cell = champ->reg[byte[0].value];
+    vm->ram[(add % IND_SIZE)].cell = champ->reg[byte[0].value];
     }
     champ->pc += 4;
     return ST_CYCLE;
