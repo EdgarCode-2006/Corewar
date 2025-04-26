@@ -37,7 +37,7 @@ static void opcodes(vm_t *vm, champion_t *champ)
     uint8_t opcode = vm->ram[champ->pc].cell;
 
     if (opcode < 1 || opcode > REG_NUMBER) {
-        champ->pc = (champ->pc + 1) % MEM_SIZE;
+        // champ->pc = (champ->pc + 1) % MEM_SIZE;
         return;
     }
     champ->wait_cycles = instruction_table[opcode](vm, champ);
@@ -49,8 +49,10 @@ static void loop(vm_t *vm, champion_t *champ)
 
     if (champ->wait_cycles > 0) {
         champ->wait_cycles--;
-        if (champ->wait_cycles == 0)
+        if (champ->wait_cycles == 0) {
+            printf("%s %u\n", champ->name, vm->ram[champ->pc].cell);
             opcodes(vm, champ);
+        }
     } else {
         op = vm->ram[champ->pc].cell;
         champ->wait_cycles = op == 0 || op > REG_NUMBER ? 0 :

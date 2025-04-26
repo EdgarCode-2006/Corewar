@@ -25,10 +25,10 @@ void get_coding_bytes(type_t *types, vm_t *vm, champion_t *champ)
         type = (coding_bytes >> (6 - 2 * i) & 0x03);
         types[i] = (type_t){FAILURE, FAILURE, FAILURE};
         if (type == 1)
-            types[i] = (type_t){vm->ram[address].cell, T_REG, REG_SIZE};
+            types[i] = (type_t){vm->ram[address].cell, T_REG, 1};
         if (type == 2)
-            types[i] = (type_t){vm->ram[address].cell, T_IND, IND_SIZE};
+            types[i] = (type_t){vm->ram[address].cell + vm->ram[address + 1].cell, T_IND, IND_SIZE};
         if (type == 3)
-            types[i] = (type_t){vm->ram[address].cell, T_DIR, DIR_SIZE};
+            types[i] = (type_t){vm->ram[address].cell + vm->ram[address + 1].cell, T_DIR, DIR_SIZE};
     }
 }
