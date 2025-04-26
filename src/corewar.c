@@ -29,7 +29,7 @@ static int free_vm(int result, vm_t vm)
 {
     if (!vm.champions)
         return result;
-    for (size_t i = 0; i < vm.champions_number; i++) {
+    for (size_t i = 0; i < (vm.champions_number - 1); i++) {
         if (vm.champions[i].children) {
             delete_parent(&vm.champions[i]);
             continue;
@@ -59,6 +59,6 @@ int corewar(const int argc, const char *argv[])
             printf("\n");
         printf("%02x ", vm.ram[i].cell);
     }
-//    printf("\n%d", instructions(&vm));
+    printf("\n%d", instructions(&vm));
     return free_vm(SUCCESS, vm);
 }
