@@ -17,5 +17,6 @@ uint32_t instruction_live(vm_t *vm, champion_t *champ)
 {
     champ->last_live = vm->cycle;
     printf("The player %lu(%s) is alive.\n", champ->index, champ->name);
+    champ->pc += 5;
     return LIVE_CYCLE;
 }

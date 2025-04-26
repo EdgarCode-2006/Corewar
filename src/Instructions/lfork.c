@@ -15,13 +15,14 @@
 */
 uint32_t instruction_lfork(vm_t *vm, champion_t *champ)
 {
-    type_t type[3] = {0};
     size_t new_pc = 0;
+    size_t value = 0;
 
     if (!vm || !champ)
         return CYCLES_ERROR;
-    get_coding_bytes(type, vm, champ);
-    new_pc = (champ->pc + type[0].value) % MEM_SIZE;
+    value = vm->ram[champ->pc].cell + vm->ram[(champ->pc + 1) % MEM_SIZE].cell;
+    new_pc = (champ->pc + value) % MEM_SIZE;
     add_child(champ, vm, new_pc);
+    champ->pc += 1 + DIR_SIZE;
     return LFORK_CYCLE;
 }
