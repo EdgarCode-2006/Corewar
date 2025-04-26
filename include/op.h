@@ -35,6 +35,8 @@ typedef struct op_s {
     char nbr_args;
     args_type_t type[MAX_ARGS_NUMBER];
     char code;
+    int has_coding_byte;
+    int dir_size;
     int nbr_cycles;
     char *comment;
 } op_t;
