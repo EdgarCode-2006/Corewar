@@ -15,10 +15,14 @@
 uint32_t instruction_xor(vm_t *vm, champion_t *champ)
 {
     type_t type[3] = {0};
+    uint32_t vals[2] = {0};
 
     get_coding_bytes(type, vm, champ);
-    champ->reg[type[2].value] = champ->reg[type[0].value] ^
-        champ->reg[type[1].value];
+    vals[0] = get_param_value(champ, type[0]);
+    vals[1] = get_param_value(champ, type[1]);
+    if ((int)type[2].value == FAILURE || type[2].value >= REG_SIZE)
+        return CYCLES_ERROR;
+    champ->reg[type[2].value] = vals[0] ^ vals[1];
     champ->carry = (champ->reg[type[1].value] == 0) ? 1 : 0;
-    return XOR_CYCLE;
+    return ADD_CYCLE;
 }

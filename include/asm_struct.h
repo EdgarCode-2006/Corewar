@@ -44,7 +44,7 @@ typedef struct bin_s {
 typedef struct flag_s {
     size_t a_flag;
     size_t n_flag;
-    size_t dump_flag;
+    int dump_flag;
 } flag_t;
 
 typedef struct type_s {
@@ -65,6 +65,7 @@ typedef struct champion_s {
     uint32_t address;
     uint32_t reg[REG_NUMBER];
     bool carry;
+    bool alive;
     struct champion_s *children;
     struct champion_s *next;
 } champion_t;
@@ -77,6 +78,7 @@ typedef struct ram_s {
 typedef struct vm_s {
     uint32_t cycle;
     uint32_t cycle_to_die;
+    uint32_t live_nbr;
     champion_t *champions;
     ram_t ram[MEM_SIZE];
     size_t champions_number;

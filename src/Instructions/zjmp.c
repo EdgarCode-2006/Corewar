@@ -16,11 +16,15 @@
 */
 uint32_t instruction_zjmp(vm_t *vm, champion_t *champ)
 {
-    uint32_t addr = 0;
+    int32_t offset = 0;
 
-    addr = (champ->pc + (vm->ram[champ->pc].cell +
-        vm->ram[(champ->pc + 1) % MEM_SIZE].cell) % IDX_MOD) % MEM_SIZE;
-    if (champ->carry == 1)
-        champ->pc += addr;
+    offset = (vm->ram[champ->pc].cell << 8) |
+        vm->ram[(champ->pc + 1) % MEM_SIZE].cell;
+    if (champ->carry == 1) {
+        offset %= IDX_MOD;
+        champ->pc = (champ->pc + offset) % MEM_SIZE;
+    } else {
+        champ->pc = (champ->pc + 1 + 2) % MEM_SIZE;
+    }
     return ZJUMP_CYCLE;
 }

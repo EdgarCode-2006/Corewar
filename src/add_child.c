@@ -16,6 +16,7 @@ static void init_new_child(champion_t *parent,
     new_child->children = NULL;
     new_child->pc = child_pc;
     new_child->file = NULL;
+    new_child->alive = true;
     new_child->carry = parent->carry;
     new_child->name = my_strdup(parent->name);
     new_child->comment = my_strdup(parent->comment);
@@ -24,6 +25,8 @@ static void init_new_child(champion_t *parent,
     new_child->last_live = 0;
     new_child->prog_size = parent->prog_size;
     new_child->wait_cycles = 0;
+    for (size_t i = 0; i < REG_SIZE; i++)
+        new_child->reg[i] = parent->reg[i];
 }
 
 void add_child(champion_t *parent, vm_t *vm, size_t child_pc)

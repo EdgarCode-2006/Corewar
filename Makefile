@@ -19,6 +19,7 @@ SRC 	= 	src/main.c \
 			src/delete_parent.c \
 			src/instructions.c	\
 			src/Instructions/add.c	\
+			src/Instructions/get_param_values.c	\
 			src/Instructions/write_bytes.c	\
 			src/Instructions/aff.c	\
 			src/Instructions/and.c	\

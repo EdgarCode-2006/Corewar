@@ -21,9 +21,8 @@ static char *get_name(FILE *file)
     if (magic_num != COREWAR_EXEC_MAGIC)
         return NULL;
     fseek(file, 4, SEEK_SET);
-    if (fread(name, 1, PROG_NAME_LENGTH, file) != PROG_NAME_LENGTH) {
+    if (fread(name, 1, PROG_NAME_LENGTH, file) != PROG_NAME_LENGTH)
         return NULL;
-    }
     return my_strdup(name);
 }
 
@@ -41,7 +40,9 @@ static int init_credentials(vm_t *vm, FILE *file)
         return FAILURE;
     vm->champions[vm->champions_number - 1].file = file;
     vm->champions[vm->champions_number - 1].wait_cycles = 0;
+    vm->champions[vm->champions_number - 1].last_live = 0;
     vm->champions[vm->champions_number - 1].carry = false;
+    vm->champions[vm->champions_number - 1].alive = true;
     vm->champions[vm->champions_number - 1].children = NULL;
     vm->champions[vm->champions_number - 1].next = NULL;
     return SUCCESS;
@@ -141,7 +142,10 @@ static int add_a_champ(vm_t *vm, FILE *file)
 
 int add_champions(vm_t *vm, FILE *file)
 {
+    int result = 0;
+
     if (!vm || !file)
         return FAILURE;
-    return add_a_champ(vm, file);
+    result = add_a_champ(vm, file);
+    return result;
 }
