@@ -11,17 +11,19 @@
 
 void delete_parent(champion_t *parent)
 {
+    champion_t *child = NULL;
+    champion_t *next_child = NULL;
+
     if (!parent)
         return;
-    if (parent->name)
-        free(parent->name);
-    if (parent->comment)
-        free(parent->comment);
-    if (parent->children) {
-        for (champion_t *temp = parent->children; temp; temp = temp->next) {
-            delete_parent(temp);
-            if (temp)
-                free(temp);
-        }
+    child = parent->children;
+    while (child) {
+        next_child = child->next;
+        delete_parent(child);
+        free(child);
+        child = next_child;
     }
+    free(parent->name);
+    free(parent->comment);
+    parent->children = NULL;
 }
