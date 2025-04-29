@@ -7,6 +7,7 @@
 
 #include "asm_struct.h"
 #include "macros.h"
+#include <curses.h>
 #include "protos.h"
 #include "op.h"
 #include <stddef.h>
@@ -38,9 +39,12 @@ static const instruction_func_t instruction_table[INSTRUCTIONS_NUMBER + 1] = {
 
 static void opcodes(vm_t *vm, champion_t *champ)
 {
-    uint8_t opcode = (vm->ram[champ->pc].cell);
+    uint8_t opcode = 0;
 
-    if (opcode < 1 || opcode > REG_NUMBER) {
+    if (champ->pc >= MEM_SIZE)
+        return;
+    opcode = (vm->ram[champ->pc % MEM_SIZE].cell);
+    if (opcode < 0x01 || opcode > 0x10) {
         champ->pc = (champ->pc + 1) % MEM_SIZE;
         return;
     }
@@ -93,44 +97,34 @@ static void copy_ram(ram_t src[], ram_t dest[])
     }
 }
 
-static size_t count_champs(vm_t *vm)
+static int body(vm_t *vm, ram_t dump_ram[MEM_SIZE])
 {
-    size_t count = 0;
-
-    for (size_t i = 0; i < vm->champions_number; i++) {
-        if (vm->champions[i].alive == true)
-            count += 1;
-    }
-    return count;
-}
-
-static void print_winner(vm_t *vm)
-{
-    for (size_t i = 0; i < vm->champions_number; i++) {
-        if (vm->champions[i].alive == true) {
-            my_putstr(vm->champions[i].name);
-            write(1, ": is the winner.\n", 17);
-            return;
-        }
-    }
-    write(1, "Tie\n", 4);
+    for (size_t i = 0; i < vm->champions_number; i++)
+        loop(vm, &vm->champions[i]);
+    vm->cycle++;
+    if (vm->live_nbr >= NBR_LIVE)
+        vm->cycle_to_die -= CYCLE_DELTA;
+    if (vm->flags.display_flag &&
+        inner_display(vm, (double)vm->flags.display_flag / 100) == 1)
+        return 1;
+    if (vm->cycle == (size_t)vm->flags.dump_flag)
+        copy_ram(dump_ram, vm->ram);
+    return SUCCESS;
 }
 
 int instructions(vm_t *vm)
 {
     ram_t dump_ram[MEM_SIZE] = {0};
 
+    if (vm->flags.display_flag)
+        init_ncurses();
     while (vm->cycle_to_die > 0 && count_champs(vm) > 1) {
-        for (size_t i = 0; i < vm->champions_number; i++)
-            loop(vm, &vm->champions[i]);
-        vm->cycle++;
-        if (vm->live_nbr >= NBR_LIVE)
-            vm->cycle_to_die -= CYCLE_DELTA;
-        if (vm->cycle == (size_t)vm->flags.dump_flag)
-            copy_ram(dump_ram, vm->ram);
+        if (body(vm, dump_ram) == 1)
+            break;
     }
+    if (vm->flags.display_flag)
+        conclusion(vm);
     if (vm->flags.dump_flag != -1)
         print_dump(dump_ram);
-    print_winner(vm);
     return SUCCESS;
 }

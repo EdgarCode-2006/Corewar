@@ -14,7 +14,9 @@ SRC 	= 	src/main.c \
 			src/Parser/flag_parsing.c \
 			src/add_child.c \
 			src/fill_ram.c \
+			src/free_vm.c \
 			src/my_memset.c	\
+			src/count_champs.c	\
 			src/op.c	\
 			src/delete_parent.c \
 			src/instructions.c	\
@@ -37,6 +39,8 @@ SRC 	= 	src/main.c \
 			src/Instructions/sub.c	\
 			src/Instructions/xor.c	\
 			src/Instructions/zjmp.c	\
+			bonus/display.c \
+			bonus/conclusion.c \
 
 SRC_TEST =	src/corewar.c	\
 			src/Parser/add_champions.c \
@@ -69,7 +73,7 @@ all: $(NAME)
 
 $(NAME): $(OBJ)
 	$(MAKE) -C src/lib
-	gcc -o $(NAME) $(OBJ) $(LIB)
+	gcc -o $(NAME) $(OBJ) $(LIB) -lncurses
 
 clean:
 	rm -f $(OBJ) $(OBJ_TEST)

@@ -29,6 +29,15 @@ static int check_dump(vm_t *vm, char const *argv[], int *i)
         *i += 1;
         return SUCCESS;
     }
+    if (!my_strcmp(argv[*i], "-d")) {
+        vm->flags.display_flag = my_getnbr(argv[*i + 1]);
+        if (!vm->flags.dump_flag) {
+            write(STDERR, "Invalid disp value.\n", 20);
+            return FAILURE;
+        }
+        *i += 1;
+        return SUCCESS;
+    }
     return write(STDERR, "Unknown flag.\n", 14), FAILURE;
 }
 

@@ -44,6 +44,7 @@ typedef struct bin_s {
 typedef struct flag_s {
     size_t a_flag;
     size_t n_flag;
+    int display_flag;
     int dump_flag;
 } flag_t;
 

@@ -29,6 +29,13 @@ static void init_new_child(champion_t *parent,
         new_child->reg[i] = parent->reg[i];
 }
 
+static void fill_ids(vm_t *vm, size_t start, size_t end, size_t index)
+{
+    for (size_t i = start; i < end; i++) {
+        vm->ram[i % MEM_SIZE].id = index;
+    }
+}
+
 void add_child(champion_t *parent, vm_t *vm, size_t child_pc)
 {
     champion_t *new_child = malloc(sizeof(champion_t));
@@ -38,4 +45,5 @@ void add_child(champion_t *parent, vm_t *vm, size_t child_pc)
     init_new_child(parent, new_child, child_pc);
     new_child->next = parent->children;
     (parent->children) = new_child;
+    fill_ids(vm, child_pc, parent->prog_size + child_pc, parent->index);
 }
