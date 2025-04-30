@@ -27,7 +27,7 @@ static void print_live(champion_t *champ)
 {
     my_putstr("The player ");
     my_put_nbr(champ->index, STDOUT);
-    my_putstr("(");
+    my_putstr(" - (");
     my_putstr(champ->name);
     my_putstr(") is alive.\n");
 }

@@ -47,8 +47,9 @@ static void print_top_bar(vm_t *vm)
              vm->cycle, vm->live_nbr, vm->cycle_to_die);
     for (size_t i = 0; i < vm->champions_number; i++) {
         attron(COLOR_PAIR((vm->champions[i].index % 4) + 1));
-        if (vm->ram[vm->champions[i].address + vm->champions[i].pc].cell < 0x10)
-            instruction = op_tab[vm->ram[vm->champions[i].address + vm->champions[i].pc].cell].mnemonique;
+        if (vm->ram[vm->champions[i].address + vm->champions[i].pc].cell < 0x10 &&
+            vm->ram[vm->champions[i].address + vm->champions[i].pc].cell > 0x0)
+            instruction = op_tab[vm->ram[vm->champions[i].address + vm->champions[i].pc].cell - 1].mnemonique;
         mvprintw(1 + i, 0, "Player %zu: %s - %s | Last live: %d | instruction: %s", 
                 vm->champions[i].index, 
                 vm->champions[i].name,
@@ -61,8 +62,6 @@ static void print_top_bar(vm_t *vm)
 
 static bool check_in_champ(vm_t *vm, size_t i, champion_t champ)
 {
-    if (strcmp("Abel", champ.name) == 0)
-        mvprintw(4, 0, "pos = %d", champ.pc);
     if ((champ.address + champ.pc) % MEM_SIZE == i) {
         return true;
     }
