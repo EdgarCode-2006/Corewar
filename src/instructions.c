@@ -42,7 +42,7 @@ static void opcodes(vm_t *vm, champion_t *champ)
     uint8_t opcode = 0;
 
     if (champ->pc >= MEM_SIZE)
-        return;
+        champ->pc %= MEM_SIZE;
     opcode = (vm->ram[champ->pc % MEM_SIZE].cell);
     if (opcode < 0x01 || opcode > 0x10) {
         champ->pc = (champ->pc + 1) % MEM_SIZE;
@@ -105,7 +105,7 @@ static int body(vm_t *vm, ram_t dump_ram[MEM_SIZE])
     if (vm->live_nbr >= NBR_LIVE)
         vm->cycle_to_die -= CYCLE_DELTA;
     if (vm->flags.display_flag &&
-        inner_display(vm, (double)vm->flags.display_flag / 100) == 1)
+        inner_display(vm, (double)vm->flags.display_flag / 1000) == 1)
         return 1;
     if (vm->cycle == (size_t)vm->flags.dump_flag)
         copy_ram(dump_ram, vm->ram);

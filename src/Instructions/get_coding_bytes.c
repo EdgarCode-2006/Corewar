@@ -63,7 +63,7 @@ int get_coding_bytes(type_t *types, vm_t *vm, champion_t *champ)
             types[i] = (type_t){get_value(vm, champ, IND_SIZE), T_IND, IND_SIZE};
         if (type == 2)
             types[i] = (type_t){get_value(vm, champ, op_tab[instruction - 1].dir_size), T_DIR, op_tab[instruction - 1].dir_size};
-        if ((i + 1) == op_tab[index].nbr_args)
+        if ((i + 1) == (size_t)op_tab[index].nbr_args)
             break;
     }
     champ->pc = champ->pc + 1 % MEM_SIZE;

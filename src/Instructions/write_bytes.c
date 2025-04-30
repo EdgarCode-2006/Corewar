@@ -11,12 +11,12 @@
 
 void write_to_ram(vm_t *vm, uint32_t value, uint32_t addr, uint8_t size)
 {
-    uint8_t new = 0;
+    uint8_t byte = 0;
 
-    if (!vm)
+    if (!vm || size == 0 || size > 4)
         return;
     for (uint32_t i = 0; i < size; i++) {
-        new = (value >> (6 - 2 * i)) & 0x3;
-        vm->ram[(addr + i) % MEM_SIZE].cell = new;
+        byte = (value >> (8 * (size - 1 - i))) & 0xFF;
+        vm->ram[(addr + i) % MEM_SIZE].cell = byte;
     }
 }

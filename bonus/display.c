@@ -9,6 +9,7 @@
 #include "corewar.h"
 #include "asm_struct.h"
 #include "macros.h"
+#include <string.h>
 #include <unistd.h>
 
 #define COLOR_PAIR_P1 1
@@ -60,8 +61,11 @@ static void print_top_bar(vm_t *vm)
 
 static bool check_in_champ(vm_t *vm, size_t i, champion_t champ)
 {
-    if (champ.address + champ.pc == i)
+    if (strcmp("Abel", champ.name) == 0)
+        mvprintw(4, 0, "pos = %d", champ.pc);
+    if ((champ.address + champ.pc) % MEM_SIZE == i) {
         return true;
+    }
     return false;
 }
 

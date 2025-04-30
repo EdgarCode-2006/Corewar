@@ -10,8 +10,7 @@
 static void fill_ids(size_t start, size_t end, vm_t *vm, size_t id)
 {
     for (size_t i = start; i < end; i++) {
-        i %= MEM_SIZE;
-        vm->ram[i].id = id;
+        vm->ram[i % MEM_SIZE].id = id;
     }
 }
 
