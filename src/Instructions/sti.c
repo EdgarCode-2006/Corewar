@@ -27,9 +27,10 @@ uint32_t instruction_sti(vm_t *vm, champion_t *champ)
     if (!champ || !vm)
         return CYCLES_ERROR;
     saved_pc = champ->pc;
-    get_coding_bytes(byte, vm, champ);
-    if (byte[0].type != T_REG)
-        return write(2, "Invalid expression for sti.\n", 27), FAILURE;
+    if (get_coding_bytes(byte, vm, champ) == FAILURE) {
+        champ->pc = saved_pc + 1 % MEM_SIZE;
+        return CYCLES_ERROR;
+    }
     vals[0] = get_param_value(champ, byte[1]);
     vals[1] = get_param_value(champ, byte[2]);
     addr = (saved_pc + ((vals[0] +

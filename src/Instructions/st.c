@@ -26,13 +26,14 @@ uint32_t instruction_st(vm_t *vm, champion_t *champ)
     if (!vm || !champ)
         return CYCLES_ERROR;
     saved_pc = champ->pc;
-    get_coding_bytes(byte, vm, champ);
-    if (byte[0].type != T_REG)
-        return write(2, "Invalid expression for sti.\n", 27), FAILURE;
+    if (get_coding_bytes(byte, vm, champ) == FAILURE) {
+        champ->pc = saved_pc + 1 % MEM_SIZE;
+        return CYCLES_ERROR;
+    }
     if (byte[1].type == T_REG) {
         champ->reg[byte[1].value] = champ->reg[byte[0].value];
     } else {
-        addr = saved_pc + champ->reg[byte[1].value] % IDX_MOD;
+        addr = (saved_pc + byte[1].value) % IDX_MOD;
         write_to_ram(vm, champ->reg[byte[0].value],
             addr % MEM_SIZE, DIR_SIZE);
     }

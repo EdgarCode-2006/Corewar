@@ -44,8 +44,12 @@ uint32_t instruction_ld(vm_t *vm, champion_t *champ)
     if (!vm || !champ)
         return CYCLES_ERROR;
     original_pc = champ->pc;
-    get_coding_bytes(params, vm, champ);
-    if (params[1].type != T_REG || params[1].value >= REG_SIZE) {
+    if (get_coding_bytes(params, vm, champ) == FAILURE) {
+        champ->pc = original_pc + 1 % MEM_SIZE;
+        return CYCLES_ERROR;
+    }
+    if (params[1].type != T_REG || params[1].value == 0 ||
+        params[1].value >= REG_SIZE) {
         return CYCLES_ERROR;
     }
     return process_ld(params, champ, original_pc, vm);

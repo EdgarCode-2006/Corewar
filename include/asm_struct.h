@@ -86,6 +86,15 @@ typedef struct vm_s {
     flag_t flags;
 } vm_t;
 
+typedef struct coding_ctx_s {
+    vm_t *vm;
+    champion_t *champ;
+    int index;
+    uint8_t instr;
+    uint8_t saved_pc;
+} coding_ctx_t;
+
+
 typedef uint32_t (*instruction_func_t)(vm_t *, champion_t *);
 
 #endif

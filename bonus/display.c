@@ -60,7 +60,7 @@ static void print_top_bar(vm_t *vm)
     }
 }
 
-static bool check_in_champ(vm_t *vm, size_t i, champion_t champ)
+static bool check_in_champ(size_t i, champion_t champ)
 {
     if ((champ.address + champ.pc) % MEM_SIZE == i) {
         return true;
@@ -72,7 +72,7 @@ static bool is_pc(vm_t *vm, size_t i, size_t id)
 {
     for (size_t j = 0; j < vm->champions_number; j++) {
         if (vm->champions[j].index == id)
-            return check_in_champ(vm, i, vm->champions[j]);
+            return check_in_champ(i, vm->champions[j]);
         if (vm->champions[j].children)
             continue;
         for (champion_t *child = vm->champions[j].children; child; child = child->next)

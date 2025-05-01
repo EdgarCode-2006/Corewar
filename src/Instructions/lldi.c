@@ -27,8 +27,15 @@ uint32_t instruction_lldi(vm_t *vm, champion_t *champ)
 {
     type_t types[3] = {0};
     uint32_t s_value = 0;
+    uint32_t saved_pc = 0;
 
-    get_coding_bytes(types, vm, champ);
+    if (!vm || !champ)
+        return CYCLES_ERROR;
+    saved_pc = champ->pc;
+    if (get_coding_bytes(types, vm, champ) == FAILURE) {
+        champ->pc = saved_pc + 1 % MEM_SIZE;
+        return CYCLES_ERROR;
+    }
     if (types[2].type != T_REG)
         return write(2, "Invalid ldi input.\n", 19), CYCLES_ERROR;
     s_value = get_s(vm, champ, types);
