@@ -11,6 +11,7 @@
 void print_ram_state(vm_t *vm);
 void init_ncurses(void);
 void conclusion(vm_t *vm);
-int inner_display(vm_t *vm, double delay);
+char inner_display(vm_t *vm, double delay);
 int free_vm(int result, vm_t vm);
+char update_pause(void);
 #endif

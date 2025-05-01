@@ -24,7 +24,7 @@ uint32_t instruction_zjmp(vm_t *vm, champion_t *champ)
         vm->ram[(champ->pc + 2) % MEM_SIZE].cell;
     champ->pc = (champ->pc + 1 + 2) % MEM_SIZE;
     if (champ->carry == true) {
-        champ->pc = (champ->pc + offset % IDX_MOD) % MEM_SIZE;
+        champ->pc = (champ->pc + (offset % IDX_MOD)) % MEM_SIZE;
     } else {
         champ->pc = (champ->pc + 3) % MEM_SIZE;
     }

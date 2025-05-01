@@ -99,14 +99,21 @@ static void copy_ram(ram_t src[], ram_t dest[])
 
 static int body(vm_t *vm, ram_t dump_ram[MEM_SIZE])
 {
+    static char c = '\0';
+
+    if (c == ' ') {
+        c = update_pause();
+        return SUCCESS;
+    }
+    if (c == 'q')
+        return 1;
     for (size_t i = 0; i < vm->champions_number; i++)
         loop(vm, &vm->champions[i]);
     vm->cycle++;
     if (vm->live_nbr >= NBR_LIVE)
         vm->cycle_to_die -= CYCLE_DELTA;
-    if (vm->flags.display_flag &&
-        inner_display(vm, (double)vm->flags.display_flag / 1000) == 1)
-        return 1;
+    if (vm->flags.display_flag)
+        c = inner_display(vm, (double)vm->flags.display_flag / 1000);
     if (vm->cycle == (size_t)vm->flags.dump_flag)
         copy_ram(dump_ram, vm->ram);
     return SUCCESS;

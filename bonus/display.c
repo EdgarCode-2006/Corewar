@@ -43,12 +43,12 @@ static void print_top_bar(vm_t *vm)
 
     getmaxyx(stdscr, max_y, max_x);
     erase();
-    mvprintw(0, 0, "CoreWar VM - Cycle: %d | Live: %d | CYCLE TO DIE: %d", 
+    mvprintw(0, 0, "CoreWar VM - Cycle: %d | Live Count: %d | CYCLE TO DIE: %d", 
              vm->cycle, vm->live_nbr, vm->cycle_to_die);
     for (size_t i = 0; i < vm->champions_number; i++) {
         attron(COLOR_PAIR((vm->champions[i].index % 4) + 1));
-        if (vm->ram[vm->champions[i].address + vm->champions[i].pc].cell < 0x10 &&
-            vm->ram[vm->champions[i].address + vm->champions[i].pc].cell > 0x0)
+        if (vm->ram[vm->champions[i].address + vm->champions[i].pc].cell - 1 < 0x10 &&
+            vm->ram[vm->champions[i].address + vm->champions[i].pc].cell - 1 > 0x0)
             instruction = op_tab[vm->ram[vm->champions[i].address + vm->champions[i].pc].cell - 1].mnemonique;
         mvprintw(1 + i, 0, "Player %zu: %s - %s | Last live: %d | instruction: %s", 
                 vm->champions[i].index, 
@@ -85,12 +85,12 @@ static void process_display(vm_t *vm, int x, int y, bool is_on_pc,
     int pair, size_t i)
 {
     if (is_on_pc)
-        attron(COLOR_PAIR(pair) | A_BOLD | A_REVERSE);
+        attron(COLOR_PAIR_DEFAULT | A_BOLD | A_REVERSE);
     else
         attron(COLOR_PAIR(pair));
     mvprintw(y, x, "%02x", vm->ram[i].cell);
     if (is_on_pc)
-        attroff(COLOR_PAIR(pair) | A_BOLD | A_REVERSE);
+        attroff(COLOR_PAIR_DEFAULT | A_BOLD | A_REVERSE);
     else
         attroff(COLOR_PAIR(pair));
 }

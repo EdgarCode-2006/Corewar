@@ -12,6 +12,13 @@
 #include <time.h>
 #include <stdlib.h>
 
+char update_pause(void)
+{
+    if (getch() == ' ')
+        return '\0';
+    return ' ';
+}
+
 char get_sec_clock(int delay, vm_t vm)
 {
     time_t refresh_time = time(NULL);
@@ -19,6 +26,8 @@ char get_sec_clock(int delay, vm_t vm)
 
     while (1) {
         curr_time = time(NULL);
+        if (getch() == ' ')
+            return ' ';
         if (getch() == 'q') {
             free_vm(SUCCESS, vm);
             endwin();
@@ -44,20 +53,22 @@ char get_nano_clock(double delay, vm_t vm)
         ch = get_sec_clock(whole_part, vm);
         if (ch == 'q')
             return 'q';
+        if (ch == ' ')
+            return ' ';
         nanosleep(&duration, NULL);
         break;
     }
     return '\0';
 }
 
-int inner_display(vm_t *vm, double delay)
+char inner_display(vm_t *vm, double delay)
 {
-    print_ram_state(vm);
-
-    if (get_nano_clock(delay, *vm) == 'q')
-        return 1;
+    if (!vm || !vm->flags.display_flag)
+        return '\0';
     if (count_champs(vm) <= 1)
-        return 1;
+        return 'q';
+    print_ram_state(vm);
+    return get_nano_clock(delay, *vm);
     return SUCCESS;
 }
 

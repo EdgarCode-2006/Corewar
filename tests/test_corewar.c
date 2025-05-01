@@ -78,3 +78,10 @@ Test(functional_test, same_n)
 
     cr_assert(corewar(7, argv) == ERROR);
 }
+
+Test(functional_test, different_n)
+{
+    const char *argv[] = {"./corewar", "-n", "100", "tests/files/pdd.cor", "-n", "56", "tests/files/bill.cor", NULL};
+
+    cr_assert(corewar(7, argv) == SUCCESS);
+}

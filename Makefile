@@ -48,9 +48,35 @@ SRC_TEST =	src/corewar.c	\
 			src/Parser/get_comment.c \
 			src/Parser/get_prog_size.c \
 			src/Parser/flag_parsing.c \
+			src/add_child.c \
 			src/fill_ram.c \
+			src/free_vm.c \
 			src/my_memset.c	\
-			src/instructions.c
+			src/count_champs.c	\
+			src/op.c	\
+			src/delete_parent.c \
+			src/instructions.c	\
+			src/Instructions/add.c	\
+			src/Instructions/get_param_values.c	\
+			src/Instructions/write_bytes.c	\
+			src/Instructions/aff.c	\
+			src/Instructions/and.c	\
+			src/Instructions/fork.c	\
+			src/Instructions/get_coding_bytes.c	\
+			src/Instructions/ld.c	\
+			src/Instructions/ldi.c	\
+			src/Instructions/lfork.c	\
+			src/Instructions/live.c	\
+			src/Instructions/lld.c	\
+			src/Instructions/lldi.c	\
+			src/Instructions/or.c	\
+			src/Instructions/st.c	\
+			src/Instructions/sti.c	\
+			src/Instructions/sub.c	\
+			src/Instructions/xor.c	\
+			src/Instructions/zjmp.c	\
+			bonus/display.c \
+			bonus/conclusion.c \
 
 OBJ		=	$(SRC:.c=.o)
 
@@ -62,7 +88,7 @@ TEST_NAME = unit_tests
 
 CFLAGS  =   -Iinclude -g3 -Werror -Wextra
 
-TEST_FLAGS = -lcriterion --coverage
+TEST_FLAGS = -lcriterion --coverage -lncurses
 
 TEST_FILE = tests/test_corewar.c
 
