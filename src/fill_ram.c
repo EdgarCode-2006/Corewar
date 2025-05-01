@@ -55,6 +55,7 @@ static int set_ram(vm_t *vm, int i, size_t div, uint8_t temp_ram[MEM_SIZE])
         1, vm->champions[i].file) != 1)
         return FAILURE;
     vm->champions[i].pc = start_pos;
+    vm->champions[i].address = start_pos;
     fill_ids(start_pos, end_pos,
         vm, vm->champions[i].index);
     return SUCCESS;

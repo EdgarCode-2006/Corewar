@@ -69,7 +69,6 @@ char inner_display(vm_t *vm, double delay)
         return 'q';
     print_ram_state(vm);
     return get_nano_clock(delay, *vm);
-    return SUCCESS;
 }
 
 void conclusion(vm_t *vm)

@@ -110,10 +110,12 @@ static int body(vm_t *vm, ram_t dump_ram[MEM_SIZE])
     for (size_t i = 0; i < vm->champions_number; i++)
         loop(vm, &vm->champions[i]);
     vm->cycle++;
-    if (vm->live_nbr >= NBR_LIVE)
+    if (vm->live_nbr >= NBR_LIVE) {
         vm->cycle_to_die -= CYCLE_DELTA;
+        vm->live_nbr = 0;
+    }
     if (vm->flags.display_flag)
-        c = inner_display(vm, (double)vm->flags.display_flag / 1000);
+        c = inner_display(vm, (double)vm->flags.display_flag / 10000);
     if (vm->cycle == (size_t)vm->flags.dump_flag)
         copy_ram(dump_ram, vm->ram);
     return SUCCESS;

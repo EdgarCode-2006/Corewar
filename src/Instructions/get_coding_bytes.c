@@ -8,6 +8,7 @@
 #include "asm_struct.h"
 #include "macros.h"
 #include "op.h"
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include "instructions.h"
@@ -34,38 +35,45 @@ static int get_index_op(uint8_t instruction)
     return FAILURE;
 }
 
-int get_coding_bytes(type_t *types, vm_t *vm, champion_t *champ)
+static bool fill_types(type_t *types, uint8_t coding, coding_ctx_t *ctx)
 {
     uint8_t type = 0;
-    uint8_t coding_bytes = 0;
-    size_t address = 0;
-    uint8_t instruction = vm->ram[champ->pc].cell;
-    int index = get_index_op(vm->ram[champ->pc].cell);
-    uint8_t pc = champ->pc;
 
-    if (!types || !vm || !champ || index == FAILURE) {
-        champ->pc += 1;
-        return FAILURE;
-    }
-    champ->pc += 1 % MEM_SIZE;
-    coding_bytes = vm->ram[champ->pc].cell;
     for (size_t i = 0; i < 3; i++) {
-        address = champ->pc + 2 + i % MEM_SIZE;
-        type = (coding_bytes >> (6 - 2 * i) & 0x03);
-        types[i] = (type_t){FAILURE, FAILURE, FAILURE};
-        if ((type & op_tab[index].type[i]) == 0) {
-            champ->pc = pc + 1;
+        type = (coding >> (6 - 2 * i)) & 0x03;
+        if ((type & op_tab[ctx->index].type[i]) == 0)
             return FAILURE;
-        }
         if (type == 1)
-            types[i] = (type_t){get_value(vm, champ, 1), T_REG, 1};
+            types[i] = (type_t){get_value(ctx->vm, ctx->champ, 1), T_REG, 1};
         if (type == 3)
-            types[i] = (type_t){get_value(vm, champ, IND_SIZE), T_IND, IND_SIZE};
+            types[i] = (type_t){get_value(ctx->vm, ctx->champ, IND_SIZE),
+            T_IND, IND_SIZE};
         if (type == 2)
-            types[i] = (type_t){get_value(vm, champ, op_tab[instruction - 1].dir_size), T_DIR, op_tab[instruction - 1].dir_size};
-        if ((i + 1) == (size_t)op_tab[index].nbr_args)
-            break;
+            types[i] = (type_t){get_value(ctx->vm, ctx->champ,
+            op_tab[ctx->instr - 1].dir_size),
+            T_DIR, op_tab[ctx->instr - 1].dir_size};
+        if ((i + 1) == (size_t)op_tab[ctx->index].nbr_args)
+            return true;
     }
-    champ->pc = champ->pc + 1 % MEM_SIZE;
+    return true;
+}
+
+int get_coding_bytes(type_t *types, vm_t *vm, champion_t *champ)
+{
+    coding_ctx_t ctx;
+    uint8_t coding;
+
+    ctx.vm = vm;
+    ctx.champ = champ;
+    ctx.instr = vm->ram[champ->pc].cell;
+    ctx.index = get_index_op(ctx.instr);
+    ctx.saved_pc = champ->pc;
+    champ->pc = (champ->pc + 1) % MEM_SIZE;
+    if (!types || !vm || !champ || ctx.index == FAILURE)
+        return FAILURE;
+    coding = vm->ram[champ->pc].cell;
+    if (fill_types(types, coding, &ctx) == false)
+        return FAILURE;
+    champ->pc = (champ->pc + 1) % MEM_SIZE;
     return SUCCESS;
 }

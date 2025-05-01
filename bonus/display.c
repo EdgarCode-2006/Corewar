@@ -47,9 +47,9 @@ static void print_top_bar(vm_t *vm)
              vm->cycle, vm->live_nbr, vm->cycle_to_die);
     for (size_t i = 0; i < vm->champions_number; i++) {
         attron(COLOR_PAIR((vm->champions[i].index % 4) + 1));
-        if (vm->ram[vm->champions[i].address + vm->champions[i].pc].cell - 1 < 0x10 &&
-            vm->ram[vm->champions[i].address + vm->champions[i].pc].cell - 1 > 0x0)
-            instruction = op_tab[vm->ram[vm->champions[i].address + vm->champions[i].pc].cell - 1].mnemonique;
+        if (vm->ram[(vm->champions[i].address + vm->champions[i].pc) % MEM_SIZE].cell - 1 < 0x10 &&
+            vm->ram[(vm->champions[i].address + vm->champions[i].pc) % MEM_SIZE].cell - 1 > 0x0)
+            instruction = op_tab[vm->ram[(vm->champions[i].address + vm->champions[i].pc) % MEM_SIZE].cell - 1].mnemonique;
         mvprintw(1 + i, 0, "Player %zu: %s - %s | Last live: %d | instruction: %s", 
                 vm->champions[i].index, 
                 vm->champions[i].name,
@@ -60,7 +60,7 @@ static void print_top_bar(vm_t *vm)
     }
 }
 
-static bool check_in_champ(vm_t *vm, size_t i, champion_t champ)
+static bool check_in_champ(size_t i, champion_t champ)
 {
     if ((champ.address + champ.pc) % MEM_SIZE == i) {
         return true;
@@ -70,17 +70,20 @@ static bool check_in_champ(vm_t *vm, size_t i, champion_t champ)
 
 static bool is_pc(vm_t *vm, size_t i, size_t id)
 {
+    if (!vm || !vm->champions)
+        return false;
     for (size_t j = 0; j < vm->champions_number; j++) {
-        if (vm->champions[j].index == id)
-            return check_in_champ(vm, i, vm->champions[j]);
-        if (vm->champions[j].children)
-            continue;
-        for (champion_t *child = vm->champions[j].children; child; child = child->next)
-            return is_pc(vm, j, id);
+        if (vm->champions[j].index == id && check_in_champ(i, vm->champions[j])) {
+            return true;
+        }
+        for (champion_t *child = vm->champions[j].children; child; child = child->next) {
+            if (child->index == id && check_in_champ(i, *child)) {
+                return true;
+            }
+        }
     }
     return false;
 }
-
 static void process_display(vm_t *vm, int x, int y, bool is_on_pc,
     int pair, size_t i)
 {
@@ -120,6 +123,8 @@ void print_ram_state(vm_t *vm)
     size_t bytes_to_display = 0;
     int available_lines = 0;
 
+    if (!vm)
+        return;
     getmaxyx(stdscr, max_y, max_x);
     erase();
     print_top_bar(vm);

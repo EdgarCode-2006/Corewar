@@ -9,6 +9,7 @@
 #include "asm_struct.h"
 #include <stdlib.h>
 #include "my.h"
+#include "op.h"
 
 static void init_new_child(champion_t *parent,
     champion_t *new_child, size_t child_pc)
@@ -20,12 +21,12 @@ static void init_new_child(champion_t *parent,
     new_child->carry = parent->carry;
     new_child->name = my_strdup(parent->name);
     new_child->comment = my_strdup(parent->comment);
-    new_child->address = child_pc;
+    new_child->address = new_child->pc;
     new_child->index = parent->index;
     new_child->last_live = 0;
     new_child->prog_size = parent->prog_size;
     new_child->wait_cycles = 0;
-    for (size_t i = 0; i < REG_SIZE; i++)
+    for (size_t i = 0; i < REG_NUMBER; i++)
         new_child->reg[i] = parent->reg[i];
 }
 

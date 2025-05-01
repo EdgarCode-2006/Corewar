@@ -45,6 +45,8 @@ static int init_credentials(vm_t *vm, FILE *file)
     vm->champions[vm->champions_number - 1].alive = true;
     vm->champions[vm->champions_number - 1].children = NULL;
     vm->champions[vm->champions_number - 1].next = NULL;
+    for (size_t i = 0; i < REG_NUMBER; i++)
+        vm->champions[vm->champions_number - 1].reg[i] = 0;
     return SUCCESS;
 }
 
