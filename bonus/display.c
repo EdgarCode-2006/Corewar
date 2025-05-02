@@ -73,11 +73,11 @@ static bool is_pc(vm_t *vm, size_t i, size_t id)
     if (!vm || !vm->champions)
         return false;
     for (size_t j = 0; j < vm->champions_number; j++) {
-        if (vm->champions[j].index == id && check_in_champ(i, vm->champions[j])) {
+        if (check_in_champ(i, vm->champions[j])) {
             return true;
         }
         for (champion_t *child = vm->champions[j].children; child; child = child->next) {
-            if (child->index == id && check_in_champ(i, *child)) {
+            if (check_in_champ(i, *child)) {
                 return true;
             }
         }

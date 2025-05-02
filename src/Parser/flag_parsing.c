@@ -54,7 +54,7 @@ static int check_arg(char const *argv[], int *i, vm_t *vm)
             vm->flags.n_flag = my_getnbr(argv[*i + 1]);
             break;
         case 'a':
-            vm->flags.a_flag = my_getnbr(argv[*i + 1]);
+            vm->flags.a_flag = my_getnbr(argv[*i + 1]) % MEM_SIZE;
             break;
         case 'd':
             return check_dump(vm, argv, i);

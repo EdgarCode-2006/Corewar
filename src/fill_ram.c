@@ -83,5 +83,6 @@ int fill_ram(vm_t *vm)
     div = MEM_SIZE / vm->champions_number;
     if (load_ram(vm, div) == FAILURE)
         return FAILURE;
+    vm->flags.a_flag = 0;
     return SUCCESS;
 }
