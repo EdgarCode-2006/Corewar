@@ -9,9 +9,6 @@
 #include "macros.h"
 #include "instructions.h"
 
-/*
-    similar to and, but performing a binary OR.
-*/
 uint32_t instruction_or(vm_t *vm, champion_t *champ)
 {
     type_t type[3] = {0};

@@ -9,14 +9,6 @@
 #include "instructions.h"
 #include "macros.h"
 
-/*
- * ld [DIR|IND], REG
- * - Loads value from memory into register
- * - First param: Direct value or indirect (address)
- * - Second param: Must be a register
- * - Modifies carry flag (1 if loaded value == 0)
-*/
-
 static int process_ld(type_t params[], champion_t *champ,
     uint32_t original_pc, vm_t *vm)
 {

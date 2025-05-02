@@ -10,10 +10,6 @@
 #include "instructions.h"
 #include "my.h"
 
-/*
-    takes 1 parameter: 4 bytes that represent the player’s number.
-    It indicates that the player is alive.
-*/
 static void signal_parent(vm_t *vm, char const *champ_name)
 {
     for (size_t i = 0; i < vm->champions_number; i++) {

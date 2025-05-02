@@ -115,7 +115,7 @@ static int body(vm_t *vm, ram_t dump_ram[MEM_SIZE])
         vm->live_nbr = 0;
     }
     if (vm->flags.display_flag)
-        c = inner_display(vm, (double)vm->flags.display_flag / 10000);
+        c = inner_display(vm, (double)vm->flags.display_flag / 100000);
     if (vm->cycle == (size_t)vm->flags.dump_flag)
         copy_ram(dump_ram, vm->ram);
     return SUCCESS;

@@ -9,9 +9,6 @@
 #include "instructions.h"
 #include "macros.h"
 
-/*
-    similar to ld without the % IDX_MOD. This operation modifies the carry
-*/
 uint32_t instruction_lld(vm_t *vm, champion_t *champ)
 {
     type_t types[3] = {0};

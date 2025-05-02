@@ -10,9 +10,6 @@
 #include "instructions.h"
 #include "protos.h"
 
-/*
-    similar to fork without the % IDX_MOD.
-*/
 uint32_t instruction_lfork(vm_t *vm, champion_t *champ)
 {
     size_t new_pc = 0;

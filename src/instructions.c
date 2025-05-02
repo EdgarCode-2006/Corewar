@@ -83,8 +83,9 @@ static void print_dump(ram_t dump_ram[])
     for (size_t i = 0; i < MEM_SIZE; i++) {
         if ((i % 50) == 0)
             write(1, "\n", 1);
-        my_put_nbr(dump_ram[i].cell, STDOUT_FILENO);
-        write(1, " ", 1);
+        put_hexa(dump_ram[i].cell);
+        if ((i % 1) == 0)
+            write(1, " ", 1);
     }
     write(1, "\n", 1);
 }

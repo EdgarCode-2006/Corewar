@@ -10,9 +10,6 @@
 #include "instructions.h"
 #include <unistd.h>
 
-/*
-    similar to ldi without the % IDX_MOD. This operation modifies the carry
-*/
 static int get_s(vm_t *vm, champion_t *champ, type_t types[3])
 {
     uint32_t bytes_taken = 0;

@@ -13,6 +13,7 @@ SRC 	= 	src/main.c \
 			src/Parser/get_prog_size.c \
 			src/Parser/flag_parsing.c \
 			src/add_child.c \
+			src/put_hexa.c \
 			src/fill_ram.c \
 			src/free_vm.c \
 			src/my_memset.c	\
@@ -42,6 +43,7 @@ SRC 	= 	src/main.c \
 
 SRC_BONUS 	= 	src/main.c \
 			bonus/src_bonus/corewar.c	\
+			bonus/src_bonus/instructions.c \
 			bonus/src_bonus/Parser/add_champions.c \
 			bonus/src_bonus/Parser/swap32.c \
 			bonus/src_bonus/Parser/get_comment.c \
@@ -56,7 +58,6 @@ SRC_BONUS 	= 	src/main.c \
 			src/count_champs.c	\
 			src/op.c	\
 			src/delete_parent.c \
-			src/instructions.c	\
 			src/Instructions/add.c	\
 			src/Instructions/get_param_values.c	\
 			src/Instructions/write_bytes.c	\

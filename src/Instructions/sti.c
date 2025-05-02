@@ -12,11 +12,6 @@
 #include <stdio.h>
 #include <unistd.h>
 
-/*
-    takes 3 parameters. The first one must be a register. The other two can be
-    indexes or registers. sti r2, %4, %5 copies the content of r2 into the
-    address PC + (4+5)% IDX_MOD
-*/
 uint32_t instruction_sti(vm_t *vm, champion_t *champ)
 {
     type_t byte[3] = {0};

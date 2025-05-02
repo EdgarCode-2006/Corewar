@@ -9,9 +9,6 @@
 #include "instructions.h"
 #include "macros.h"
 
-/*
-    similar to add, but performing a subtraction.
-*/
 uint32_t instruction_sub(vm_t *vm, champion_t *champ)
 {
     type_t type[3] = {0};

@@ -10,13 +10,6 @@
 #include "instructions.h"
 #include <unistd.h>
 
-/*
-    takes 3 parameters. The first two must be indexes or registers, the third
-    one must be a register. This operation modifies the carry. ldi 3, %4, r1
-    reads IND_SIZE bytes from the address PC + 3 % IDX_MOD, adds 4 to this
-    value. The sum is named S. REG_SIZE bytes are read from the address
-    PC + S % IDX_MOD and copied into r1.
-*/
 static int get_s(vm_t *vm, type_t types[3], uint32_t saved_pc)
 {
     uint32_t bytes_taken = 0;
