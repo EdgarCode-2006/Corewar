@@ -99,14 +99,6 @@ static void copy_ram(ram_t src[], ram_t dest[])
 
 static int body(vm_t *vm, ram_t dump_ram[MEM_SIZE])
 {
-    static char c = '\0';
-
-    if (c == ' ') {
-        c = update_pause();
-        return SUCCESS;
-    }
-    if (c == 'q')
-        return 1;
     for (size_t i = 0; i < vm->champions_number; i++)
         loop(vm, &vm->champions[i]);
     vm->cycle++;
@@ -114,8 +106,6 @@ static int body(vm_t *vm, ram_t dump_ram[MEM_SIZE])
         vm->cycle_to_die -= CYCLE_DELTA;
         vm->live_nbr = 0;
     }
-    if (vm->flags.display_flag)
-        c = inner_display(vm, (double)vm->flags.display_flag / 10000);
     if (vm->cycle == (size_t)vm->flags.dump_flag)
         copy_ram(dump_ram, vm->ram);
     return SUCCESS;
@@ -125,14 +115,10 @@ int instructions(vm_t *vm)
 {
     ram_t dump_ram[MEM_SIZE] = {0};
 
-    if (vm->flags.display_flag)
-        init_ncurses();
     while (vm->cycle_to_die > 0 && count_champs(vm) > 1) {
         if (body(vm, dump_ram) == 1)
             break;
     }
-    if (vm->flags.display_flag)
-        conclusion(vm);
     if (vm->flags.dump_flag != -1)
         print_dump(dump_ram);
     return SUCCESS;
