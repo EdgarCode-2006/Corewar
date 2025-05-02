@@ -86,6 +86,7 @@ SRC_TEST =	src/corewar.c	\
 			src/Parser/flag_parsing.c \
 			src/add_child.c \
 			src/fill_ram.c \
+			src/put_hexa.c \
 			src/free_vm.c \
 			src/my_memset.c	\
 			src/count_champs.c	\
