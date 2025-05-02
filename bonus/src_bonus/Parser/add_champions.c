@@ -52,7 +52,7 @@ static int init_credentials(vm_t *vm, FILE *file)
 
 static int compare_pc(vm_t *vm, size_t pc, size_t j)
 {
-    for (size_t i = 0; i < vm->champions_number; i++) {
+    for (size_t i = 0; i < vm->champions_number - 1; i++) {
         if (i == j)
             continue;
         if (vm->champions[j].index == vm->champions[i].index) {
