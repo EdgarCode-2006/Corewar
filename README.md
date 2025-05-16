@@ -48,8 +48,6 @@ make tests_run
 
 # 🏆 Corewar Web Arena
 
-![Corewar Banner](https://via.placeholder.com/1200x400?text=Corewar+Web+Arena) *Replace with actual screenshot of your app*
-
 ## 🌟 Introduction
 Welcome to the **Corewar Web Arena** - an interactive platform where you can build, convert, and battle Corewar champions in multiplayer virtual arenas! This Streamlit-powered application combines the classic Corewar experience with modern web functionality.
 
