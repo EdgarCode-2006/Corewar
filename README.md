@@ -109,7 +109,6 @@ Our comprehensive API documentation is available at:
 [http://82.66.93.2:8000/docs](http://82.66.93.2:8000/docs)
 
 ## 📌 Future Enhancements
-- [ ] Leaderboard system
 - [ ] Social features (friends, challenges)
 - [ ] Tournament mode
 
