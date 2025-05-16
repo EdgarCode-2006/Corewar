@@ -85,3 +85,10 @@ Test(functional_test, different_n)
 
     cr_assert(corewar(7, argv) == SUCCESS);
 }
+
+Test(functional_test, dump)
+{
+    const char *argv[] = {"./corewar", "-dump", "500", "-n", "100", "tests/files/pdd.cor", "-n", "56", "tests/files/bill.cor", NULL};
+
+    cr_assert(corewar(9, argv) == SUCCESS);
+}
