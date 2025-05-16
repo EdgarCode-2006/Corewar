@@ -96,7 +96,7 @@ if st.session_state.username_submitted == False:
                     if response.status_code == 200:
                         st.session_state.username_submitted = True
                         st.session_state.user_token = response.json()["token"]
-                        st.session_state.user_id = response.json()['id']
+                        st.session_state.user_id = response.json()['user_id']
                         st.switch_page("pages/create_room.py")
                     else:
                         st.error("Error in user creation.")
