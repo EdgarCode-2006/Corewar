@@ -51,9 +51,6 @@ make tests_run
 ## 🌟 Introduction
 Welcome to the **Corewar Web Arena** - an interactive platform where you can build, convert, and battle Corewar champions in multiplayer virtual arenas! This Streamlit-powered application combines the classic Corewar experience with modern web functionality.
 
-🔗 **Live App**: [http://82.66.93.2:12345](http://82.66.93.2:12345)  
-📚 **API Docs**: [http://82.66.93.2:8000/docs](http://82.66.93.2:8000/docs)
-
 ## ✨ Key Features
 
 ### 👥 User Management
@@ -79,9 +76,6 @@ Welcome to the **Corewar Web Arena** - an interactive platform where you can bui
 
 ## 🚀 Getting Started
 
-### Web Access
-Simply visit: [http://82.66.93.2:12345](http://82.66.93.2:12345)
-
 ### Typical User Flow
 1. **Register** your account
 2. **Convert** champion files between formats
@@ -106,10 +100,10 @@ Simply visit: [http://82.66.93.2:12345](http://82.66.93.2:12345)
 
 ### API Documentation
 Our comprehensive API documentation is available at:  
-[http://82.66.93.2:8000/docs](http://82.66.93.2:8000/docs)
+[http://82.66.93.2:8000/docs](http://localhost:8000/docs)
 
 ## 📌 Future Enhancements
 - [ ] Social features (friends, challenges)
 - [ ] Tournament mode
 
-**Ready to battle?** [Enter the Arena Now!](http://82.66.93.2:12345)
+**Ready to battle?** [Enter the Arena Now!](http://localhost:12345)
