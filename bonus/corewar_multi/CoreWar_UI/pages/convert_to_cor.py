@@ -33,7 +33,6 @@ if uploaded_file is not None:
                         file_name=f"{uploaded_file.name.split('.')[0]}.cor",
                         mime="text/plain"
                     )
-                    st.toast("Fichier téléchargé avec succès ✅", icon="📂")
                     st.balloons()
                 else:
                     st.error(f"Conversion failed (Status {response.status_code}): {response.text}")

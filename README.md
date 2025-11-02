@@ -102,6 +102,18 @@ Welcome to the **Corewar Web Arena** - an interactive platform where you can bui
 Our comprehensive API documentation is available at:  
 [http://82.66.93.2:8000/docs](http://localhost:8000/docs)
 
+### Running the project
+- **running backend**
+  1. cd bonus/corewar_api
+  2. source venv/bin/activate
+  3. uvicorn main:app --host 127.0.0.1 --port 8000
+
+- **running frontend**
+  1. cd bonus/corewar_multi/CoreWar_UI
+  2. source venv/bin/activate
+  3. streamlit run home.py --server.port 12345
+
+
 ## 📌 Future Enhancements
 - [ ] Social features (friends, challenges)
 - [ ] Tournament mode
